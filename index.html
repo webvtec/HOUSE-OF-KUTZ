@@ -2024,7 +2024,8 @@ function hoursBanner(id){
  return '<div class="hrs-banner">'+(early&&late?'Extended today: '+f12(ov.open)+' – '+f12(ov.close):late?'Working late today until '+f12(ov.close):'Starting early today at '+f12(ov.open))+'</div>'}
 function render(){grid.innerHTML=list().map(b=>'<div class="barber-profile"><div class="certified-badge">'+SH+'Licensed Professional</div>'+hoursBanner(b.id)+'<img class="barber-avatar" src="'+esc(pic(b))+'" alt="'+esc(b.name)+'" loading="lazy"><h3>'+esc(b.name)+'</h3>'+vacHtml(b.id)+'<button class="btn-book" onclick="openBarber(\''+esc(b.id)+'\')">Book now</button></div>').join('')}
 window.renderBarbersGrid=render;render();
-db.collection('barbers').doc(OWNER_BARBER_ID).onSnapshot(d=>{hokBarbers=d.exists&&d.data().name?[{id:d.id,...d.data()}]:[];render()},()=>render());
+/* only trust the profile if it truly belongs to the owner account (ADMIN_UID); anything else is ignored and the clean House of Kutz fallback is shown */
+db.collection('barbers').doc(OWNER_BARBER_ID).onSnapshot(d=>{hokBarbers=(d.exists&&d.data().name&&d.data().uid===ADMIN_UID)?[{id:d.id,...d.data()}]:[];render()},()=>render());
 body.appendChild(document.getElementById('bkFormBox'));
 window.bookPackage=function(p){
  if(modal.style.display!=='flex'){showSection('bookingSection');return}

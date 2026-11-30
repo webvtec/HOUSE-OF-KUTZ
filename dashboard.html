@@ -533,7 +533,14 @@ async function ensureOwnerBarber(u){
     });
   } else {
     const d = snap.data(), patch = {};
-    if(d.uid !== u.uid) patch.uid = u.uid;
+    if(d.uid !== u.uid){
+      // Profile belongs to someone else (e.g. the web developer's account) - take it over completely
+      patch.uid = u.uid;
+      patch.name = u.displayName || 'House of Kutz';
+      patch.email = (u.email || '').toLowerCase();
+      patch.photoURL = u.photoURL || null;
+      patch.specialty = 'Fades · Line Ups · Beard Work';
+    }
     if(d.active === false) patch.active = true;
     if(Object.keys(patch).length) await ref.update(patch);
   }
