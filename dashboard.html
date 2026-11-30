@@ -1,368 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>HOUSE OF KUTZ — Admin Dashboard</title>
-<link rel="icon" type="image/png" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
-<link rel="apple-touch-icon" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
-<style>
-:root{
-  --gold:#c8a84e;--red:#b30000;--red-bright:#e60000;--blue:#2f6bff;
-  --dark:#050505;--dark-card:#0a0a0a;--dark-panel:#111;
-  --text:#f5f7ff;--text-dim:#bbb;--text-muted:#888;--border:rgba(255,255,255,.08);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--dark);color:var(--text);font-family:Poppins,sans-serif;min-height:100vh;}
-a{color:inherit;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOUSE OF KUTZ — ADMIN</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
+  <link rel="shortcut icon" type="image/png" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg">
 
-/* ---------- ACCESS GUARD ---------- */
-#guard{position:fixed;inset:0;background:var(--dark);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:20px;overflow-y:auto;}
-#guard.hidden{display:none;}
-#guard h1{font-family:Cinzel;letter-spacing:4px;font-size:22px;text-align:center;}
-#guard.denied h1{color:var(--red-bright);letter-spacing:6px;}
-.dots{display:flex;gap:10px;justify-content:center;}
-.dots span{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite ease-in-out;}
-.dots span:nth-child(2){animation-delay:.2s;}
-.dots span:nth-child(3){animation-delay:.4s;}
-@keyframes pulse{0%,80%,100%{opacity:.2;transform:scale(.8);}40%{opacity:1;transform:scale(1.2);}}
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 
-/* ---------- HEADER ---------- */
-header{padding:20px 40px;background:rgba(0,0,0,.5);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
-header h1{font-family:Cinzel;letter-spacing:3px;font-size:22px;}
-.user-info{display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap;}
-.role-badge{background:var(--red);padding:4px 12px;border-radius:50px;font-size:11px;letter-spacing:2px;text-transform:uppercase;}
-.logout{background:transparent;border:1px solid var(--red);color:var(--red-bright);padding:8px 20px;border-radius:50px;font-family:Poppins;cursor:pointer;font-size:13px;transition:.3s;text-decoration:none;}
-.logout:hover{background:var(--red);color:white;}
+  <style>
+    :root {
+      --primary: #0f0f0f;
+      --accent: #c1272d;
+      --accent2: #7a0f14;
+      --gold: #d4a24c;
+      --cream: #f5ead3;
+      --bg: #f7f3ec;
+      --white: #ffffff;
+    }
 
-/* ---------- NAV ---------- */
-.dash-nav{padding:20px 40px;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);}
-.dash-nav button{position:relative;background:var(--dark-panel);border:1px solid var(--red);color:var(--red-bright);padding:12px 22px;border-radius:50px;font-family:Poppins;cursor:pointer;font-size:13px;letter-spacing:1px;transition:.3s;}
-.dash-nav button:hover,.dash-nav button.active{background:var(--red);color:white;}
-.nav-badge{position:absolute;top:-7px;right:-7px;background:var(--red-bright);color:#fff;font-size:10px;font-weight:700;line-height:1;min-width:18px;height:18px;border-radius:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--dark);pointer-events:none;}
+    body {
+      font-family: 'Barlow', sans-serif;
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
 
-/* ---------- LAYOUT ---------- */
-main{padding:40px;}
-.panel{background:var(--dark-panel);border:1px solid var(--border);border-radius:20px;padding:32px;margin-bottom:24px;}
-.panel h2{font-family:Cinzel;letter-spacing:2px;margin-bottom:24px;font-size:24px;}
-.panel h3{font-family:Cinzel;letter-spacing:1px;font-size:18px;margin-bottom:14px;color:var(--red-bright);}
-.section{display:none;}
-.section.active{display:block;}
-.hint{color:var(--text-muted);font-size:13px;margin-bottom:16px;line-height:1.6;}
+    .header-bar {
+      background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+      padding: 14px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--cream);
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 4px;
+      border-bottom: 1px solid var(--gold);
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
 
-/* ---------- FORM ---------- */
-.field{margin-bottom:16px;}
-label{display:block;color:var(--text-dim);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
-input,select,textarea{width:100%;background:var(--dark);border:1px solid rgba(255,255,255,.1);color:white;padding:12px 14px;border-radius:10px;font-family:Poppins;font-size:14px;color-scheme:dark;}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);}
-input[type=checkbox],input[type=radio]{width:auto;}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.btn{background:var(--red);color:white;border:none;padding:12px 24px;border-radius:50px;cursor:pointer;font-family:Poppins;font-size:13px;letter-spacing:1px;transition:.3s;}
-.btn:hover{background:var(--red-bright);}
-.btn.ghost{background:transparent;border:1px solid var(--red);color:var(--red-bright);}
-.btn.ghost:hover{background:var(--red);color:white;}
-.btn.danger{background:#4d0a0a;}
-.btn.danger:hover{background:#7a0000;}
-.btn.small{padding:8px 16px;font-size:12px;}
-.btn:disabled{opacity:.3;cursor:not-allowed;}
+    .header-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 3px;
+      background: repeating-linear-gradient(
+        45deg,
+        #c1272d 0,
+        #c1272d 8px,
+        #ffffff 8px,
+        #ffffff 16px,
+        #0f0f0f 16px,
+        #0f0f0f 24px
+      );
+    }
 
-/* ---------- SEARCH / CHIPS ---------- */
-.search-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
-.search-row input{max-width:280px;}
+    .top-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      background-color: #1a1a1a;
+      padding: 12px 10px;
+      gap: 8px;
+      border-bottom: 1px solid var(--gold);
+    }
 
-/* ---------- CALENDAR ---------- */
-.cal{background:var(--dark);border:1px solid var(--border);border-radius:15px;padding:12px;max-width:340px;}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.cal-head .cal-title{font-family:Cinzel;letter-spacing:2px;font-size:13px;}
-.cal-head button{background:var(--dark-panel);border:1px solid var(--border);color:var(--red-bright);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;transition:.3s;}
-.cal-head button:hover{border-color:var(--red);}
-.cal-head button:disabled{opacity:.25;cursor:not-allowed;}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-.cal-dow{text-align:center;color:#666;font-size:10px;letter-spacing:1px;padding:3px 0;text-transform:uppercase;}
-.cal-day{height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:12px;cursor:pointer;background:var(--dark-card);border:1px solid transparent;transition:.2s;position:relative;}
-.cal-day:hover{border-color:var(--red);}
-.cal-day.blank{background:transparent;cursor:default;border:none;}
-.cal-day.muted{opacity:.25;cursor:not-allowed;background:transparent;}
-.cal-day.muted:hover{border-color:transparent;}
-.cal-day.selected{background:var(--red);color:white;border-color:var(--red);}
-.cal-day.marked::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--red-bright);}
-.cal-day.ho-dot::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--gold);}
-.cal-day.selected.marked::after,.cal-day.selected.ho-dot::after{background:white;}
-.cal-day.full{color:#777;background:#160707;cursor:not-allowed;text-decoration:line-through;border:1px solid rgba(230,0,0,.25);}
+    .top-menu button {
+      background-color: #333;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
 
-/* ---------- ADD RESERVATION ---------- */
-.modal.modal-wide{max-width:600px;}
-.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:8px;}
-.time-slot{background:var(--dark);border:1px solid rgba(255,255,255,.1);color:white;padding:10px;border-radius:8px;cursor:pointer;transition:.2s;text-align:center;font-size:13px;font-family:Poppins;}
-.time-slot:hover{border-color:var(--red);}
-.time-slot.selected{background:var(--red);border-color:var(--red);}
-.time-empty{color:#666;padding:10px 0;font-size:13px;}
+    .top-menu button:hover {
+      background-color: var(--accent);
+      color: var(--primary);
+    }
 
-/* ---------- BOOKING CARDS ---------- */
-.group-title{font-family:Cinzel;font-size:14px;letter-spacing:3px;color:var(--text-muted);margin:24px 0 12px;text-transform:uppercase;}
-.group-title .cnt{color:var(--red-bright);margin-left:8px;}
-.bcard{background:var(--dark-card);border-left:3px solid var(--red);border-radius:12px;padding:20px;margin-bottom:12px;transition:.3s;border-top:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);}
-.bcard.cancelled{border-left-color:#666;opacity:.65;}
-.bcard.highlight{box-shadow:0 0 0 2px var(--red-bright),0 0 40px rgba(255,0,0,.4);}
-.bcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
-.bcard .bnum{font-family:Cinzel;color:var(--red-bright);letter-spacing:1px;font-size:15px;}
-.bcard .name{font-size:16px;margin:6px 0;}
-.bcard .info-row{color:var(--text-dim);font-size:13px;margin:3px 0;}
-.bcard .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
-.badge{padding:3px 10px;border-radius:20px;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
-.b-active{background:#0a4d0a;color:#7fff7f;}
-.b-cancel{background:#4d0a0a;color:#ff8080;}
-.b-comp{background:#0a3d4d;color:#7fdfff;}
-.b-pay-y{background:#0a4d0a;color:#7fff7f;}
-.b-pay-n{background:#4d0a0a;color:#ff8080;}
+    .admin-container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      border-top: 4px solid var(--accent);
+    }
 
-/* ---------- STATS / TABLE ---------- */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
-.stat{background:var(--dark-card);border:1px solid rgba(255,255,255,.05);border-radius:15px;padding:28px;text-align:center;}
-.stat .lbl{color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;}
-.stat .val{font-family:Cinzel;font-size:40px;color:var(--red-bright);margin-top:8px;letter-spacing:1px;}
-table{width:100%;border-collapse:collapse;margin-top:12px;}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px;}
-th{color:var(--text-muted);letter-spacing:1px;font-weight:500;text-transform:uppercase;font-size:11px;}
-td{color:#ddd;}
+    h2 {
+      color: var(--primary);
+      text-align: center;
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 2px;
+      font-size: 26px;
+    }
 
-/* ---------- LISTS ---------- */
-.unavail-item,.vacation-item{background:var(--dark-card);padding:14px 18px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
-.vacation-item{border-left:3px solid var(--blue);}
-.unavail-item .info,.vacation-item .info{color:#ddd;font-size:13px;}
-.unavail-item small,.vacation-item small{color:var(--text-muted);display:block;margin-top:3px;}
+    input[type="text"], input[type="date"], input[type="time"], select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+    }
 
-/* ---------- PROFILE ---------- */
-.profile-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(179,0,0,.6);display:block;margin:0 auto 12px;background:#111;}
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
-/* ---------- GALLERY ---------- */
-.drop-zone{border:2px dashed rgba(255,255,255,.15);border-radius:15px;padding:40px;text-align:center;cursor:pointer;transition:.3s;color:var(--text-muted);}
-.drop-zone:hover,.drop-zone.drag{border-color:var(--red);background:rgba(179,0,0,.05);}
-.preview-grid{display:none;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center;}
-.preview-grid.on{display:flex;}
-.preview-grid img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.1);}
-.progress{height:6px;background:var(--dark);border-radius:3px;overflow:hidden;margin-top:12px;display:none;}
-.progress.on{display:block;}
-.progress-bar{height:100%;background:var(--red);width:0%;transition:.2s;}
-.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px;}
-.gal-item{position:relative;border-radius:12px;overflow:hidden;background:var(--dark);cursor:grab;border:1px solid rgba(255,255,255,.05);}
-.gal-item.dragging{opacity:.3;}
-.gal-item img{width:100%;height:200px;object-fit:cover;display:block;pointer-events:none;}
-.gal-item .rm{position:absolute;top:8px;right:8px;background:var(--red);color:white;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;}
+    button {
+      background-color: var(--primary);
+      color: var(--accent);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
 
-/* ---------- TOAST / MODAL ---------- */
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--dark-panel);border-top:2px solid var(--red);padding:14px 28px;border-radius:10px;z-index:99998;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 20px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(-10px);}
-.toast.green{border-top-color:#0a8f0a;}
-.toast.red{border-top-color:var(--red-bright);}
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px;}
-.backdrop.open{display:flex;}
-.modal{background:var(--dark-panel);border-top:3px solid var(--red);border-radius:20px;padding:32px;max-width:500px;width:100%;max-height:88vh;overflow-y:auto;}
-.modal h3{font-family:Cinzel;letter-spacing:2px;margin-bottom:16px;font-size:22px;color:var(--text);}
-.modal p{color:var(--text-dim);margin-bottom:20px;line-height:1.6;font-size:14px;}
-.modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
-.radio-opt{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--dark);border-radius:10px;margin-bottom:8px;cursor:pointer;border:1px solid transparent;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);}
-.radio-opt:hover{border-color:rgba(255,255,255,.1);}
+    button:hover { background-color: var(--accent2); }
 
-@media(max-width:900px){
-  header{padding:16px 20px;}
-  main{padding:20px;}
-  .dash-nav{padding:16px 20px;}
-  .panel{padding:22px;}
-  .two-col{grid-template-columns:1fr;}
-}
-</style>
+    /* ---- Upload Area ---- */
+    .upload-area {
+      border: 2px dashed var(--accent);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 16px;
+      cursor: pointer;
+      background: #faf7f0;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .upload-area:hover { background: #f0e9d5; }
+
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    .upload-area .upload-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .upload-area p {
+      margin: 0;
+      font-size: 14px;
+      color: #666;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .upload-area strong { color: var(--accent2); }
+
+    #imagePreview {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 8px;
+      margin: 10px auto;
+      display: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    #uploadProgress {
+      display: none;
+      margin-bottom: 12px;
+    }
+
+    #uploadProgress progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      accent-color: var(--accent);
+    }
+
+    /* ---- Multi-preview grid ---- */
+    #imagePreviewGrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    #imagePreviewGrid .preview-thumb {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #eee;
+    }
+    #imagePreviewGrid .preview-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    #imagePreviewGrid .preview-thumb .thumb-count {
+      position: absolute; bottom: 4px; right: 6px;
+      background: rgba(0,0,0,0.55); color: #fff;
+      font-size: 11px; padding: 2px 5px; border-radius: 4px;
+    }
+    /* ---- Per-file progress ---- */
+    .file-progress-item {
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-family: 'Barlow', sans-serif;
+      color: #444;
+    }
+    .file-progress-item span {
+      display: block;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .file-progress-item progress {
+      width: 100%; height: 6px; border-radius: 3px; accent-color: var(--accent);
+    }
+    .file-progress-item.done span { color: #4CAF50; }
+    .file-progress-item.error span { color: #e53935; }
+
+    /* ---- Gallery ---- */
+    .gallery-category { margin-top: 40px; }
+
+    .gallery-category h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 2px;
+    }
+
+    .gallery-wrapper { max-width: 1000px; margin: 0 auto; padding: 0 10px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .gallery-grid div { position: relative; }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 0;
+    }
+
+    .remove-btn:hover { background-color: #c62828; }
+
+    /* ---- Table ---- */
+    table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; font-family: 'Barlow', sans-serif; font-size: 14px; }
+
+    th { background-color: var(--primary); color: var(--accent); font-weight: 700; letter-spacing: 0.5px; }
+
+    /* ---- Sections ---- */
+    .content-section { display: none; }
+    .content-section.active { display: block; }
+
+    .clear-container { display: flex; justify-content: center; margin-top: 20px; gap: 10px; flex-wrap: wrap; }
+    .clear-container input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: 'Barlow', sans-serif; }
+
+    /* ---- Reservation Cards ---- */
+    .reservation-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin: 12px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .reservation-header { display: flex; justify-content: space-between; align-items: center; }
+    .reservation-header h3 { margin: 0; color: var(--primary); font-family: 'Bebas Neue', cursive; letter-spacing: 1px; font-size: 20px; }
+
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: #fff; }
+    .badge.today { background: #28a745; }
+    .badge.upcoming { background: #ff9800; }
+    .badge.tomorrow { background: #007bff; }
+    .badge.past { background: #9e9e9e; }
+
+    .reservation-group {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      background: var(--primary);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 1.1rem;
+      text-align: center;
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 2px;
+    }
+
+    .highlighted {
+      border: 3px solid #ff9800 !important;
+      box-shadow: 0 0 14px #ff9800 !important;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .reservation-card .action-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cancel-btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background-color: #e53935;
+      color: white;
+      margin-bottom: 0;
+      transition: background 0.2s;
+    }
+
+    .cancel-btn:hover { background-color: #c62828; }
+
+    .deposit-btn {
+      flex: 1;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 0;
+      transition: background 0.2s;
+    }
+
+    .deposit-btn:hover { background-color: #388E3C; }
+
+    .status-btn {
+      flex: 1;
+      background-color: #1976D2;
+      color: white;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 0;
+      transition: background 0.2s;
+    }
+
+    #unavailableDateInput, #startTimeInput, #endTimeInput {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .status-completed { color: green; font-weight: bold; }
+    .status-not { color: red; font-weight: bold; }
+    .status-none { color: gray; font-style: italic; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ACCESS GUARD -->
-<div id="guard">
-  <div id="guardLoading">
-    <h1 id="guardTitle">CHECKING ACCESS</h1>
-    <div class="dots" id="guardDots" style="margin-top:24px;"><span></span><span></span><span></span></div>
-    <div id="guardMsg" style="text-align:center;margin-top:20px;"></div>
+  <!-- ===== CHECKING ACCESS OVERLAY ===== -->
+  <div id="accessOverlay" style="
+    position:fixed;inset:0;z-index:99999;
+    background:#1a1a1a;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:24px;">
+    <div style="font-family:'Bebas Neue',cursive;font-size:42px;letter-spacing:6px;color:#c1272d;">CHECKING ACCESS</div>
+    <div style="display:flex;gap:10px;">
+      <span style="width:12px;height:12px;border-radius:50%;background:#c1272d;animation:dotpulse 1.2s ease-in-out infinite;display:inline-block;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#c1272d;animation:dotpulse 1.2s ease-in-out 0.4s infinite;display:inline-block;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#c1272d;animation:dotpulse 1.2s ease-in-out 0.8s infinite;display:inline-block;"></span>
+    </div>
+    <div id="accessStatus" style="font-family:'Barlow',sans-serif;font-size:14px;color:#888;letter-spacing:1px;">VERIFYING IDENTITY...</div>
   </div>
-  <div id="guardLogin" style="display:none;max-width:420px;width:100%;">
-    <h1 style="margin-bottom:8px;">STAFF LOGIN</h1>
-    <p style="color:var(--text-muted);font-size:13px;margin-bottom:28px;text-align:center;">Sign in with your staff account</p>
-    <div class="field"><label for="dashLoginEmail">Email</label><input type="email" id="dashLoginEmail" placeholder="you@email.com" autocomplete="username"></div>
-    <div class="field" style="margin-bottom:20px;"><label for="dashLoginPass">Password</label><input type="password" id="dashLoginPass" placeholder="Your password" autocomplete="current-password"></div>
-    <button class="btn" style="width:100%;" onclick="dashEmailLogin()">Sign In</button>
-    <div style="display:flex;align-items:center;gap:14px;margin:20px 0;color:#666;font-size:12px;letter-spacing:2px;">
-      <span style="flex:1;height:1px;background:rgba(255,255,255,.1);"></span>OR<span style="flex:1;height:1px;background:rgba(255,255,255,.1);"></span>
-    </div>
-    <button class="btn ghost" style="width:100%;" onclick="dashGoogleLogin()">Continue with Google</button>
-    <p id="loginErr" style="color:var(--red-bright);font-size:13px;text-align:center;margin-top:16px;"></p>
-    <p style="text-align:center;margin-top:20px;"><a href="index.html" style="color:var(--text-muted);font-size:13px;">← Back to main site</a></p>
+  <style>
+    @keyframes dotpulse {
+      0%,100%{opacity:0.2;transform:scale(0.8);}
+      50%{opacity:1;transform:scale(1.2);}
+    }
+    #dashboardContent{display:none;}
+  </style>
+
+  <div id="dashboardContent">
+  <div class="header-bar">HOUSE OF KUTZ ✂ — ADMIN</div>
+
+  <div class="top-menu">
+    <button onclick="showSection('gallerySection')">✂ GALLERY</button>
+    <button onclick="showSection('reservationsPage')">📋 RESERVATIONS</button>
+    <button onclick="showSection('unavailableDaysSection')">🚫 UNAVAILABLE DAYS</button>
   </div>
-</div>
 
-<!-- HEADER -->
-<header style="display:none;" id="mainHeader">
-  <h1>ADMIN</h1>
-  <div class="user-info">
-    <span class="role-badge">Owner</span>
-    <a class="logout" href="index.html">Main Site</a>
-    <button class="logout" onclick="doLogout()">Sign Out</button>
+  <!-- Gallery Management -->
+  <div id="gallerySection" class="admin-container content-section">
+    <h2>📸 UPLOAD PHOTOS</h2>
+
+    <!-- Device Upload Area -->
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="photoFileInput" accept="image/*" multiple onchange="previewImages(event)"/>
+      <div class="upload-icon">📷</div>
+      <p><strong>Tap to choose photos</strong><br>or drag and drop here — select as many as you want</p>
+    </div>
+
+    <!-- Multi-Image Preview Grid -->
+    <div id="imagePreviewGrid" style="display:none; display:none; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0;"></div>
+    <!-- Legacy single preview (hidden, kept for compat) -->
+    <img id="imagePreview" alt="Preview" style="display:none;"/>
+
+    <!-- Upload Progress -->
+    <div id="uploadProgress" style="display:none;">
+      <p id="uploadProgressLabel" style="font-size:13px; color:#888; margin-bottom:4px;">Uploading...</p>
+      <progress id="progressBar" value="0" max="100"></progress>
+    </div>
+
+    <!-- Per-file progress list -->
+    <div id="fileProgressList" style="margin-bottom:12px;"></div>
+
+    <label for="photoCategorySelect">CATEGORY</label>
+    <select id="photoCategorySelect">
+      <option value="HOUSE OF KUTZ">HOUSE OF KUTZ</option>
+    </select>
+
+    <button onclick="uploadPhotos()" id="uploadBtn">ADD PHOTOS</button>
+
+    <div id="adminGallery"></div>
   </div>
-</header>
 
-<nav class="dash-nav" id="dashNav" style="display:none;"></nav>
-
-<main id="mainArea" style="display:none;">
-
-  <!-- RESERVATIONS -->
-  <section class="section active" id="sec-reservations">
-    <div class="panel">
-      <h2>My Reservations</h2>
-      <div class="search-row">
-        <input id="resSearch" placeholder="Search by name, phone, or booking #…">
-        <button class="btn ghost" onclick="clearPast()">Clear Past Reservations</button>
-        <button class="btn" onclick="openAddReservation()">+ Add Reservation</button>
-      </div>
-      <div id="reservationsList"></div>
+  <!-- Reservations Section -->
+  <div class="admin-container content-section" id="reservationsPage">
+    <h2>RESERVATIONS</h2>
+    <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+      <input id="reservationSearch" placeholder="SEARCH RESERVATIONS..." type="text" style="flex:1; min-width:180px;"/>
+      <button onclick="searchReservations()" style="margin-bottom:0;">Search</button>
     </div>
-  </section>
-
-  <!-- DAYS AVAILABILITY -->
-  <section class="section" id="sec-unavail">
-    <div class="panel">
-      <h2>My Days Availability</h2>
-
-      <h3 style="color:var(--gold);">Extend Hours for a Day</h3>
-      <p class="hint">Shop hours are Mon–Sat 8:00 AM – 9:00 PM and Sunday 11:00 AM – 6:30 PM. Pick a date to open earlier or stay later just for that day. The booking page updates instantly.</p>
-      <div class="field">
-        <label>Date <span style="color:#666;text-transform:none;letter-spacing:0;">(tap a day to select)</span></label>
-        <div class="cal" id="hoCalendar"></div>
-        <input type="hidden" id="hoDate">
-      </div>
-      <div class="two-col">
-        <div class="field"><label for="hoOpen">Open At</label><input type="time" id="hoOpen" value="08:00"></div>
-        <div class="field"><label for="hoClose">Close At</label><input type="time" id="hoClose" value="21:00"></div>
-      </div>
-      <button class="btn" onclick="addHourOverride()">Save Extended Hours</button>
-      <h3 style="margin-top:32px;">Current Hour Extensions</h3>
-      <div id="hourOverrideList"></div>
-
-      <h3 style="margin-top:40px;">Mark a Day Unavailable</h3>
-      <div class="field">
-        <label>Pick a Date <span style="color:#666;text-transform:none;letter-spacing:0;">(red dots = already marked unavailable)</span></label>
-        <div class="cal" id="uaCalendar"></div>
-        <input type="hidden" id="uaDate">
-      </div>
-      <div class="field">
-        <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;"><input type="checkbox" id="uaAllDay" checked onchange="toggleUaTimes()"> All Day</label>
-      </div>
-      <div class="two-col" id="uaTimes" style="display:none;">
-        <div class="field"><label for="uaStart">Start Time</label><input type="time" id="uaStart"></div>
-        <div class="field"><label for="uaEnd">End Time</label><input type="time" id="uaEnd"></div>
-      </div>
-      <button class="btn" onclick="addUnavailable()">Add Unavailable Day</button>
-      <h3 style="margin-top:32px;">Current Unavailable Days</h3>
-      <div id="unavailList"></div>
-
-      <h3 style="margin-top:40px;color:var(--blue);">Vacation / Away</h3>
-      <p class="hint">Block a range of dates. Vacation days cannot be booked. You can optionally let clients see when you'll be back.</p>
-      <div class="two-col">
-        <div class="field"><label for="vacStart">Start Date</label><input type="date" id="vacStart"></div>
-        <div class="field"><label for="vacEnd">End Date</label><input type="date" id="vacEnd"></div>
-      </div>
-      <div class="field">
-        <label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;"><input type="checkbox" id="vacShowReturn" checked> Let clients see when I'm back</label>
-      </div>
-      <div class="field">
-        <label for="vacMessage">Custom Message <span style="color:#666;text-transform:none;letter-spacing:0;">(optional, max 80 chars)</span></label>
-        <input type="text" id="vacMessage" placeholder="e.g. Family trip, back soon!" maxlength="80">
-      </div>
-      <button class="btn" onclick="addVacation()">Add Vacation</button>
-      <h3 style="margin-top:24px;">Current Vacations</h3>
-      <div id="vacationList"></div>
-    </div>
-  </section>
-
-  <!-- EARNINGS -->
-  <section class="section" id="sec-earnings">
-    <div class="panel">
-      <h2>My Earnings</h2>
-      <div class="stat-grid">
-        <div class="stat"><div class="lbl">Today</div><div class="val" id="earnToday">$0</div></div>
-        <div class="stat"><div class="lbl">This Week</div><div class="val" id="earnWeek">$0</div></div>
-        <div class="stat"><div class="lbl">This Month</div><div class="val" id="earnMonth">$0</div></div>
-      </div>
-      <h3 style="margin-top:32px;">Completed Bookings</h3>
-      <div id="earnBreakdown"></div>
-    </div>
-  </section>
-
-  <!-- CLIENTS -->
-  <section class="section" id="sec-clients">
-    <div class="panel">
-      <h2>My Clients</h2>
-      <p class="hint">Everyone who has booked with you.</p>
-      <div id="clientsList"></div>
-    </div>
-  </section>
-
-  <!-- PROFILE -->
-  <section class="section" id="sec-profile">
-    <div class="panel">
-      <h2>My Profile</h2>
-      <p class="hint" style="text-align:center;">This is what clients see on the booking page.</p>
-      <img id="profPhoto" class="profile-photo" alt="Profile photo">
-      <div style="text-align:center;margin-bottom:18px;">
-        <button class="btn ghost small" onclick="document.getElementById('profPhotoFile').click()">Change Photo</button>
-        <input type="file" id="profPhotoFile" accept="image/*" style="display:none;">
-      </div>
-      <div class="field"><label for="profName">Display Name</label><input type="text" id="profName" placeholder="Your name"></div>
-      <div class="field"><label for="profSpecialty">Specialty <span style="color:#666;text-transform:none;letter-spacing:0;">(not shown on the card for now, kept on your profile)</span></label><input type="text" id="profSpecialty" placeholder="e.g. Fades · Line Ups · Beard Work" maxlength="70"></div>
-      <div class="field"><label for="profEmail">Login Email</label><input type="email" id="profEmail" disabled style="opacity:.6;"></div>
-      <button class="btn" onclick="saveProfile()">Save Profile</button>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <section class="section" id="sec-gallery">
-    <div class="panel">
-      <h2>Website Gallery</h2>
-      <p class="hint">Photos here appear in the public gallery. The first three show on the homepage.</p>
-      <div class="field">
-        <label>Upload Photos</label>
-        <div class="drop-zone" id="galDrop" onclick="document.getElementById('galFile').click()">
-          <div id="galDropLabel">Drop images here or click to browse (you can select multiple)</div>
-          <div class="preview-grid" id="galPreviewGrid"></div>
-          <input type="file" id="galFile" accept="image/*" multiple style="display:none;">
-        </div>
-        <div class="progress" id="galProgress"><div class="progress-bar" id="galProgressBar"></div></div>
-      </div>
-      <button class="btn" onclick="uploadGalleryPhotos()">Upload Photos</button>
-      <h3 style="margin-top:32px;">Photos</h3>
-      <p class="hint" style="margin-bottom:0;">Drag photos to reorder.</p>
-      <div id="galList"></div>
-    </div>
-  </section>
-</main>
-
-<div class="toast" id="toast"></div>
-
-<div class="backdrop" id="actionModal">
-  <div class="modal">
-    <h3 id="modalTitle">Confirm</h3>
-    <div id="modalBody"></div>
-    <div class="actions">
-      <button class="btn ghost" onclick="closeAM()">Cancel</button>
-      <button class="btn" id="modalConfirm">Confirm</button>
+    <div id="reservationsList"></div>
+    <div class="clear-container">
+      <input id="clearInput" placeholder='Type "CONFIRM" to clear past reservations' type="text"/>
+      <button onclick="clearReservations()">Clear Past Reservations</button>
     </div>
   </div>
-</div>
 
-<script>
-const firebaseConfig = {
+  <!-- Unavailable Days -->
+  <div class="admin-container content-section" id="unavailableDaysSection">
+    <h2>SET UNAVAILABLE DAYS</h2>
+    <label>Date:</label>
+    <input id="unavailableDateInput" type="date"/>
+    <label><input checked id="allDayCheckbox" onchange="toggleTimeInputs()" type="checkbox"/> All Day</label>
+    <div id="timeInputs" style="display:none; margin-top:10px;">
+      <label>FROM:</label>
+      <input id="startTimeInput" type="time"/>
+      <label>UNTIL:</label>
+      <input id="endTimeInput" type="time"/>
+    </div>
+    <button onclick="addUnavailableDate()">Add Unavailable Date</button>
+    <h3 style="font-family:'Bebas Neue',cursive; letter-spacing:1px; color:var(--primary);">Unavailable Dates</h3>
+    <ul id="unavailableDatesList" style="font-family:'Barlow',sans-serif; font-size:14px;"></ul>
+  </div>
+
+  <!-- Conflict Modal -->
+  <div id="conflictModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:2000;">
+    <div style="background:#fff; padding:20px; border-radius:12px; max-width:450px; width:90%; max-height:80%; overflow-y:auto; box-shadow:0 4px 10px rgba(0,0,0,0.2); border-top:4px solid #ff9800;">
+      <h3 style="margin-bottom:10px; color:#ff9800;">⚠️ Conflicting Bookings</h3>
+      <p style="font-size:14px; color:#333; margin-bottom:15px;">The following bookings conflict. Please <strong>contact the client</strong> and <strong>cancel the booking</strong> before marking this time as unavailable.</p>
+      <div id="conflictList"></div>
+      <div style="text-align:right; margin-top:15px;">
+        <button onclick="closeConflictModal()" style="background:var(--primary); color:var(--accent); border:none; padding:8px 14px; border-radius:6px; cursor:pointer; margin-bottom:0;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deposit Modal -->
+  <div id="depositModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1000;">
+    <div style="background:#fff; padding:24px; border-radius:12px; max-width:320px; width:90%; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.2); border-top:4px solid var(--accent);">
+      <h3 style="margin-bottom:15px; font-family:'Bebas Neue',cursive; letter-spacing:1px; color:var(--primary);">UPDATE PAYMENT STATUS</h3>
+      <label style="display:block; text-align:left; margin:10px 0; font-weight:normal; text-transform:none; letter-spacing:0;">
+        <input type="radio" name="depositChoice" value="Made"> 💵 PAYMENT MADE
+      </label>
+      <label style="display:block; text-align:left; margin:10px 0; font-weight:normal; text-transform:none; letter-spacing:0;">
+        <input type="radio" name="depositChoice" value="No"> ❌ NO PAYMENT MADE
+      </label>
+      <div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+        <button onclick="closeDepositModal()" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:6px; margin-bottom:0;">Cancel</button>
+        <button onclick="confirmDeposit()" style="background:#4CAF50; color:white; border:none; padding:8px 16px; border-radius:6px; margin-bottom:0;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Modal -->
+  <div id="statusModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:1100;">
+    <div style="background:#fff; padding:24px; border-radius:12px; max-width:320px; width:90%; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.2); border-top:4px solid var(--accent);">
+      <h3 style="margin-bottom:15px; font-family:'Bebas Neue',cursive; letter-spacing:1px; color:var(--primary);">UPDATE BOOKING STATUS</h3>
+      <label style="display:block; text-align:left; margin:10px 0; font-weight:normal; text-transform:none; letter-spacing:0;">
+        <input type="radio" name="statusChoice" value="Completed"> ✅ Completed
+      </label>
+      <label style="display:block; text-align:left; margin:10px 0; font-weight:normal; text-transform:none; letter-spacing:0;">
+        <input type="radio" name="statusChoice" value="Not Completed"> ❌ Not Completed
+      </label>
+      <div style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+        <button onclick="closeStatusModal()" style="background:#ccc; color:#333; border:none; padding:8px 16px; border-radius:6px; margin-bottom:0;">Cancel</button>
+        <button onclick="confirmStatus()" style="background:var(--primary); color:var(--accent); border:none; padding:8px 16px; border-radius:6px; margin-bottom:0;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" style="visibility:hidden; min-width:250px; margin-left:-125px; background-color:#4CAF50; color:#fff; text-align:center; border-radius:8px; padding:14px; position:fixed; z-index:3000; left:50%; bottom:30px; font-size:15px; box-shadow:0 4px 12px rgba(0,0,0,0.2); opacity:0; transition:opacity 0.5s, bottom 0.5s; font-family:'Barlow',sans-serif;"></div>
+
+  <script>
+ const firebaseConfig = {
   apiKey: "AIzaSyAKcbb1Fhqx1XGXo9Canye6EyLPXvSXXUc",
   authDomain: "house-of-kutz.firebaseapp.com",
   projectId: "house-of-kutz",
@@ -370,844 +587,722 @@ const firebaseConfig = {
   messagingSenderId: "777516230798",
   appId: "1:777516230798:web:d450fd1a78eea94a4041df"
 };
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-const auth = firebase.auth();
-const storage = firebase.storage();
-const provider = new firebase.auth.GoogleAuthProvider();
-provider.setCustomParameters({ prompt: 'select_account' });
 
-/* =========================================================
-   THE ONLY BARBER / ADMIN — set by UID.
-   Whoever signs in with this UID is the owner, the only barber,
-   and can manage everything. Keep this the same as in index.html.
-========================================================= */
-const ADMIN_UID = "EDRMIZM2LGhAHRxylh0rMMDEBFy2";
-const OWNER_BARBER_ID = "owner";   // must match the booking page
-const SLOT_MINUTES = 30;
-const PLACEHOLDER_PIC = "https://res.cloudinary.com/dqqr9udcs/image/upload/v1776902739/IMG-20260422-WA0049_cju7wv.jpg";
 
-const businessHours = {
-  Monday:{open:'8:00 AM',close:'9:00 PM'}, Tuesday:{open:'8:00 AM',close:'9:00 PM'},
-  Wednesday:{open:'8:00 AM',close:'9:00 PM'}, Thursday:{open:'8:00 AM',close:'9:00 PM'},
-  Friday:{open:'8:00 AM',close:'9:00 PM'}, Saturday:{open:'8:00 AM',close:'9:00 PM'},
-  Sunday:{open:'11:00 AM',close:'6:30 PM'}
-};
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const storage = firebase.storage();
 
-// Price list used when adding a reservation by hand (JMD)
-const SERVICES = [
-  ['Packages', [['Platinum Package',2000],['Gold Package',1800],['Silver Package',1500]]],
-  ['Adults', [['Adult Trim n Shave',1800],['Adult Trim',1500],['Adult Shave Only',800],['Adult Scissors Kut',2500],['Adult Line Up Only',800],['Adult Line Up and Shave',1200],['Adult Trim & Shave + Hot Towel & Beard Oil',2000],['Adult Trim & Shave + Spray Tint Hair Line & Hot Towel',2500],['Adult Ladies Kut',1500],['Adult Ladies Scissors Kut',2000],['Adult Color Beard Only',800]]],
-  ['Teens', [['Teen Trim n Shave',1200],['Teen Trim',1200],['Teen Shave Only',700],['Teen Scissors Kut',2500],['Teen Line Up Only',700],['Teen Line Up and Shave',1000],['Teen Ladies Kut',1500],['Teen Ladies Scissors Kut',2000],['Teen Color Beard Only',800]]],
-  ['Kids', [['Kids Boyz Kut',1000],['Kids Scissors Kut',2500]]]
-];
-
-let currentUser = null, appStarted = false, denied = false;
-let owner = null, bookings = [], unavailable = [], vacations = [], hourOverrides = [], gallery = [];
-let currentSection = "reservations";
-const navBadgeCounts = {};
-const seenIds = (() => { try { return JSON.parse(localStorage.getItem("hok_seen_ids") || "{}"); } catch(e){ return {}; } })();
-
-/* =========================================================
-   HELPERS
-========================================================= */
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function fmtMoney(n){ return '$' + Number(n || 0).toLocaleString(); }
-function localStr(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-function fmtDate(s){
-  if(!s) return '';
-  const [y,m,d] = s.split('-').map(Number);
-  return new Date(y, m-1, d).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' }).toUpperCase();
-}
-function parseTimeAmPm(str){
-  if(!str) return [0,0];
-  const m = String(str).match(/(\d+):(\d+)\s*(AM|PM)?/i);
-  if(!m) return [0,0];
-  let h = parseInt(m[1],10); const mm = parseInt(m[2],10);
-  const ap = (m[3] || '').toUpperCase();
-  if(ap === 'PM' && h < 12) h += 12;
-  if(ap === 'AM' && h === 12) h = 0;
-  return [h, mm];
-}
-function parseTime24(str){ if(!str) return [0,0]; const [h,m] = str.split(':').map(n => parseInt(n,10)); return [h||0, m||0]; }
-function toMin(str){ const [h,m] = parseTimeAmPm(str); return h*60 + m; }
-function fmtMins(t){ const h = Math.floor(t/60), m = t%60; return ((h+11)%12+1) + ':' + String(m).padStart(2,'0') + ' ' + (h >= 12 ? 'PM' : 'AM'); }
-function fmtHHMM(str){ if(!str) return ''; const [h,m] = parseTime24(str); return fmtMins(h*60 + m); }
-function slotDocId(date, time){ return OWNER_BARBER_ID + '_' + date + '_' + String(time).replace(/\s/g,''); }
-function isPaid(b){ return b.deposit === 'Made' || b.deposit === 'Yes'; }
-function cmpDateTimeDesc(a,b){
-  const ad = a.date || '', bd = b.date || '';
-  if(ad !== bd) return bd.localeCompare(ad);
-  return toMin(b.time) - toMin(a.time);
-}
-function toast(msg, kind){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = 'toast show ' + (kind || '');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => { t.className = 'toast ' + (kind || ''); }, 2800);
-}
-function openAM(title, bodyHTML, onConfirm, confirmLabel){
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = bodyHTML;
-  const btn = document.getElementById('modalConfirm');
-  btn.textContent = confirmLabel || 'Confirm'; btn.disabled = false; btn.onclick = onConfirm;
-  document.getElementById('actionModal').classList.add('open');
-}
-function closeAM(){
-  document.getElementById('actionModal').classList.remove('open');
-  document.querySelector('#actionModal .modal').classList.remove('modal-wide');
-}
-document.getElementById('actionModal').addEventListener('click', e => { if(e.target.id === 'actionModal') closeAM(); });
-
-/* =========================================================
-   ACCESS GUARD / LOGIN (same flow as Stunna's)
-========================================================= */
-function showGuard(which, title, msg){
-  document.getElementById('guardLoading').style.display = which === 'login' ? 'none' : 'block';
-  document.getElementById('guardLogin').style.display = which === 'login' ? 'block' : 'none';
-  if(title) document.getElementById('guardTitle').textContent = title;
-  document.getElementById('guardMsg').innerHTML = msg || '';
-}
-async function dashEmailLogin(){
-  const email = document.getElementById('dashLoginEmail').value.trim();
-  const pass = document.getElementById('dashLoginPass').value;
-  const err = document.getElementById('loginErr'); err.textContent = '';
-  if(!email || !pass) return;
-  denied = false;
-  try{ await auth.signInWithEmailAndPassword(email, pass); }
-  catch(e){ err.textContent = 'Login failed: ' + e.message; }
-}
-async function dashGoogleLogin(){
-  const err = document.getElementById('loginErr'); err.textContent = '';
-  denied = false;
-  try{ await auth.signInWithPopup(provider); }
-  catch(e){ if(e.code !== 'auth/popup-closed-by-user') err.textContent = 'Login failed: ' + e.message; }
-}
-function doLogout(){ auth.signOut().then(() => window.location.href = 'index.html'); }
-
-auth.onAuthStateChanged(async u => {
-  // guests (anonymous bookers) are not staff
-  if(!u || u.isAnonymous){
-    if(denied) return;
-    currentUser = null;
-    if(!appStarted) showGuard('login');
-    return;
-  }
-  if(appStarted) return;
-  currentUser = u;
-  showGuard('loading', 'CHECKING ACCESS', '');
-  document.getElementById('guardDots').style.display = 'flex';
-  if(u.uid !== ADMIN_UID) return denyAccess('You do not have staff access.');
-  try{
-    await ensureOwnerBarber(u);
-    appStarted = true;
-    initApp();
-  }catch(e){ denyAccess('Access check failed: ' + e.message); }
-});
-
-function denyAccess(reason){
-  denied = true;
-  document.getElementById('guard').classList.add('denied');
-  document.getElementById('guardDots').style.display = 'none';
-  showGuard('loading', 'ACCESS DENIED',
-    `<p style="color:var(--text-muted);font-size:13px;margin-bottom:18px;">${esc(reason)}</p>
-     <button class="btn ghost small" onclick="tryAnother()">Sign in with a different account</button>
-     <p style="margin-top:16px;"><a href="index.html" style="color:var(--red-bright);">← Back to main site</a></p>`);
-  auth.signOut();
-}
-function tryAnother(){
-  denied = false;
-  document.getElementById('guard').classList.remove('denied');
-  showGuard('login');
-}
-
-// The owner always has the barber profile the booking page lists.
-async function ensureOwnerBarber(u){
-  const ref = db.collection('barbers').doc(OWNER_BARBER_ID);
-  const snap = await ref.get();
-  if(!snap.exists){
-    await ref.set({
-      name: u.displayName || 'House of Kutz', email: (u.email || '').toLowerCase(), uid: u.uid,
-      active: true, specialty: 'Fades · Line Ups · Beard Work', photoURL: u.photoURL || null,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  } else {
-    const d = snap.data(), patch = {};
-    if(d.uid !== u.uid){
-      // Profile belongs to someone else (e.g. the web developer's account) - take it over completely
-      patch.uid = u.uid;
-      patch.name = u.displayName || 'House of Kutz';
-      patch.email = (u.email || '').toLowerCase();
-      patch.photoURL = u.photoURL || null;
-      patch.specialty = 'Fades · Line Ups · Beard Work';
+    // ========== SECTION TOGGLE ==========
+    function showSection(sectionId) {
+      document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
     }
-    if(d.active === false) patch.active = true;
-    if(Object.keys(patch).length) await ref.update(patch);
-  }
-}
 
-function initApp(){
-  document.getElementById('guard').classList.add('hidden');
-  document.getElementById('mainHeader').style.display = 'flex';
-  document.getElementById('dashNav').style.display = 'flex';
-  document.getElementById('mainArea').style.display = 'block';
-  buildNav();
-  attachListeners();
-  setupUploads();
-  document.getElementById('resSearch').addEventListener('input', onSearch);
-  document.getElementById('profPhotoFile').addEventListener('change', uploadProfilePhoto);
-  registerCalendars();
-  showSection('reservations');
-}
+    function toggleTimeInputs() {
+      const isAllDay = document.getElementById('allDayCheckbox').checked;
+      document.getElementById('timeInputs').style.display = isAllDay ? 'none' : 'block';
+    }
 
-/* =========================================================
-   NAV + BADGES
-========================================================= */
-function buildNav(){
-  const items = [
-    ['reservations','My Reservations'], ['unavail','My Days Availability'], ['earnings','My Earnings'],
-    ['clients','My Clients'], ['profile','My Profile'], ['gallery','Website Gallery']
-  ];
-  document.getElementById('dashNav').innerHTML = items.map(i =>
-    `<button data-sec="${i[0]}" class="${i[0]===currentSection?'active':''}" onclick="showSection('${i[0]}')">${i[1]}</button>`).join('');
-}
-function showSection(id){
-  currentSection = id;
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('sec-' + id).classList.add('active');
-  document.querySelectorAll('#dashNav button').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
-  if(id === 'reservations'){ clearSectionBadge('reservations', bookings.map(b => b.id)); renderReservations(); }
-  if(id === 'unavail'){ renderHourOverrides(); renderUnavailable(); renderVacations(); drawAllCals(); }
-  if(id === 'earnings') renderEarnings();
-  if(id === 'clients') renderClients();
-  if(id === 'profile') fillProfile(true);
-  if(id === 'gallery') renderGallery();
-}
-function markSeen(sec, ids){
-  seenIds[sec] = Array.from(new Set((seenIds[sec] || []).concat(ids)));
-  try{ localStorage.setItem('hok_seen_ids', JSON.stringify(seenIds)); }catch(e){}
-}
-function unseenCount(sec, ids){ const seen = seenIds[sec] || []; return ids.filter(id => !seen.includes(id)).length; }
-function setNavBadge(sec, count){
-  navBadgeCounts[sec] = count;
-  const btn = document.querySelector(`#dashNav button[data-sec="${sec}"]`);
-  if(!btn) return;
-  let badge = btn.querySelector('.nav-badge');
-  if(count > 0){ if(!badge){ badge = document.createElement('span'); badge.className = 'nav-badge'; btn.appendChild(badge); } badge.textContent = count > 99 ? '99+' : count; }
-  else if(badge) badge.remove();
-}
-function clearSectionBadge(sec, ids){ markSeen(sec, ids); setNavBadge(sec, 0); }
+    // ========== DEVICE UPLOAD (MULTI-FILE) ==========
+    function previewImages(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
 
-/* =========================================================
-   LISTENERS
-========================================================= */
-function attachListeners(){
-  db.collection('barbers').doc(OWNER_BARBER_ID).onSnapshot(d => {
-    owner = d.exists ? { id:d.id, ...d.data() } : null;
-    if(currentSection === 'profile') fillProfile(false);
-  });
-  db.collection('bookings').onSnapshot(snap => {
-    bookings = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-    renderReservations();
-    if(currentSection === 'earnings') renderEarnings();
-    if(currentSection === 'clients') renderClients();
-    if(currentSection !== 'reservations') setNavBadge('reservations', unseenCount('reservations', bookings.map(b => b.id)));
-    else markSeen('reservations', bookings.map(b => b.id));
-    migrateLegacyBookings();
-  });
-  db.collection('unavailableDays').onSnapshot(snap => {
-    const all = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-    unavailable = all.filter(u => u.type !== 'vacation');
-    vacations = all.filter(u => u.type === 'vacation');
-    renderUnavailable(); renderVacations(); drawAllCals();
-  });
-  db.collection('hourOverrides').onSnapshot(snap => {
-    hourOverrides = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-    renderHourOverrides(); drawAllCals();
-  });
-  db.collection('gallery').orderBy('sortOrder','asc').onSnapshot(snap => {
-    gallery = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-    if(currentSection === 'gallery') renderGallery();
-  });
-}
+      const grid = document.getElementById('imagePreviewGrid');
+      grid.innerHTML = '';
+      grid.style.display = 'grid';
 
-// Bookings made before barbers existed get the owner's id and a slot record,
-// so the booking page's per-barber calendar still blocks those times.
-let migrating = false;
-async function migrateLegacyBookings(){
-  if(migrating) return;
-  const legacy = bookings.filter(b => !b.barberId);
-  if(!legacy.length) return;
-  migrating = true;
-  try{
-    const today = localStr(new Date());
-    const name = (owner && owner.name) || 'House of Kutz';
-    for(let i = 0; i < legacy.length; i += 200){
-      const batch = db.batch();
-      legacy.slice(i, i + 200).forEach(b => {
-        batch.update(db.collection('bookings').doc(b.id), { barberId: OWNER_BARBER_ID, barber: b.barber || name });
-        if(b.status !== 'Cancelled' && b.date >= today && b.time){
-          batch.set(db.collection('slots').doc(slotDocId(b.date, b.time)),
-            { barberId: OWNER_BARBER_ID, date: b.date, time: b.time, duration: b.duration || SLOT_MINUTES, bookingId: b.id, uid: b.uid || null, createdAt: new Date().toISOString() }, { merge:true });
+      // Show up to 6 thumbs, then a "+N more" tile
+      const maxShow = 6;
+      files.slice(0, maxShow).forEach((file, i) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'preview-thumb';
+        const img = document.createElement('img');
+        const reader = new FileReader();
+        reader.onload = e => { img.src = e.target.result; };
+        reader.readAsDataURL(file);
+        thumb.appendChild(img);
+        if (i === maxShow - 1 && files.length > maxShow) {
+          const extra = document.createElement('div');
+          extra.className = 'thumb-count';
+          extra.textContent = `+${files.length - maxShow} more`;
+          thumb.appendChild(extra);
+        }
+        grid.appendChild(thumb);
+      });
+
+      const uploadArea = document.getElementById('uploadArea');
+      uploadArea.querySelector('p').innerHTML =
+        `<strong>${files.length} photo${files.length > 1 ? 's' : ''} selected</strong><br><span style="color:#888;">Ready to upload</span>`;
+    }
+
+    async function uploadPhotos() {
+      const fileInput = document.getElementById('photoFileInput');
+      const category = document.getElementById('photoCategorySelect').value.trim();
+      const files = Array.from(fileInput.files);
+
+      if (!files.length) { alert('Please select at least one photo.'); return; }
+      if (!category) { alert('Please select a category.'); return; }
+
+      const uploadBtn = document.getElementById('uploadBtn');
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = `UPLOADING 0 / ${files.length}...`;
+
+      // Show overall bar
+      const progressDiv = document.getElementById('uploadProgress');
+      const progressBar = document.getElementById('progressBar');
+      const progressLabel = document.getElementById('uploadProgressLabel');
+      progressDiv.style.display = 'block';
+      progressBar.value = 0;
+      progressBar.max = files.length;
+
+      // Build per-file progress list
+      const listEl = document.getElementById('fileProgressList');
+      listEl.innerHTML = '';
+      const progressItems = files.map((file, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-progress-item';
+        item.innerHTML = `<span>⏳ ${file.name}</span><progress value="0" max="100"></progress>`;
+        listEl.appendChild(item);
+        return item;
+      });
+
+      let completed = 0;
+      let failed = 0;
+
+      const uploadOne = (file, index) => {
+        return new Promise((resolve) => {
+          const ext = file.name.split('.').pop();
+          const fileName = `gallery/${Date.now()}_${Math.random().toString(36).substring(2)}.${ext}`;
+          const task = storage.ref(fileName).put(file);
+          const item = progressItems[index];
+          const bar = item.querySelector('progress');
+
+          task.on('state_changed',
+            snap => { bar.value = (snap.bytesTransferred / snap.totalBytes) * 100; },
+            err => {
+              item.classList.add('error');
+              item.querySelector('span').textContent = `❌ ${file.name} — failed`;
+              failed++;
+              completed++;
+              progressBar.value = completed;
+              progressLabel.textContent = `Uploading ${completed} / ${files.length}...`;
+              uploadBtn.textContent = `UPLOADING ${completed} / ${files.length}...`;
+              resolve();
+            },
+            async () => {
+              try {
+                const url = await task.snapshot.ref.getDownloadURL();
+                await db.collection('gallery').add({
+                  url, category,
+                  sortOrder: Date.now() + index,
+                  uploadedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                bar.value = 100;
+                item.classList.add('done');
+                item.querySelector('span').textContent = `✅ ${file.name}`;
+              } catch (e) {
+                item.classList.add('error');
+                item.querySelector('span').textContent = `❌ ${file.name} — save error`;
+                failed++;
+              }
+              completed++;
+              progressBar.value = completed;
+              progressLabel.textContent = `Uploading ${completed} / ${files.length}...`;
+              uploadBtn.textContent = `UPLOADING ${completed} / ${files.length}...`;
+              resolve();
+            }
+          );
+        });
+      };
+
+      // Upload all in parallel (batched to avoid overwhelming Firebase)
+      const batchSize = 3;
+      for (let i = 0; i < files.length; i += batchSize) {
+        const batch = files.slice(i, i + batchSize).map((f, j) => uploadOne(f, i + j));
+        await Promise.all(batch);
+      }
+
+      // Done
+      const successCount = files.length - failed;
+      if (failed === 0) {
+        showToast(`✅ ${successCount} photo${successCount > 1 ? 's' : ''} uploaded!`);
+      } else {
+        showToast(`⚠️ ${successCount} uploaded, ${failed} failed.`, false);
+      }
+
+      // Reset
+      setTimeout(() => {
+        fileInput.value = '';
+        document.getElementById('imagePreviewGrid').style.display = 'none';
+        document.getElementById('imagePreviewGrid').innerHTML = '';
+        progressDiv.style.display = 'none';
+        progressBar.value = 0;
+        listEl.innerHTML = '';
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'ADD PHOTOS';
+        document.getElementById('uploadArea').querySelector('p').innerHTML =
+          '<strong>Tap to choose photos</strong><br>or drag and drop here — select as many as you want';
+      }, 2500);
+    }
+
+    // ========== GALLERY LOAD WITH DRAG-TO-REORDER ==========
+    function loadGallery() {
+      const galleryContainer = document.getElementById('adminGallery');
+      galleryContainer.innerHTML = '';
+
+      db.collection('gallery').orderBy('sortOrder', 'asc').onSnapshot((querySnapshot) => {
+        // If some docs lack sortOrder, fall back secondary sort by uploadedAt
+        let docs = [];
+        querySnapshot.forEach(doc => docs.push({ id: doc.id, ...doc.data() }));
+        docs.sort((a, b) => {
+          if (a.sortOrder !== undefined && b.sortOrder !== undefined) return a.sortOrder - b.sortOrder;
+          if (a.sortOrder !== undefined) return -1;
+          if (b.sortOrder !== undefined) return 1;
+          return 0;
+        });
+
+        galleryContainer.innerHTML = '';
+        if (docs.length === 0) {
+          galleryContainer.innerHTML = '<p style="text-align:center;color:#888;margin-top:20px;">No photos in gallery yet.</p>';
+          return;
+        }
+
+        const allItems = docs.map(item => ({ imageUrl: item.url, docId: item.id, sortOrder: item.sortOrder }));
+
+        const catId = 'gallery-house-of-kutz';
+        const catDiv = document.createElement('div');
+        catDiv.className = 'gallery-category';
+        catDiv.innerHTML = `
+          <h3>HOUSE OF KUTZ</h3>
+          <p style="text-align:center; font-size:12px; color:#888; margin-top:-10px; margin-bottom:10px;">Hold &amp; drag photos to reorder</p>
+          <div class="gallery-wrapper">
+            <div class="gallery-grid" id="${catId}" data-category="HOUSE OF KUTZ"></div>
+          </div>
+        `;
+        galleryContainer.appendChild(catDiv);
+
+        const grid = catDiv.querySelector(`#${catId}`);
+        allItems.forEach((item, index) => {
+          const cell = document.createElement('div');
+          cell.draggable = true;
+          cell.dataset.docId = item.docId;
+          cell.style.position = 'relative';
+          cell.style.cursor = 'grab';
+          cell.style.userSelect = 'none';
+            cell.innerHTML = `
+              <img src="${item.imageUrl}" alt="Cut" style="width:100%;height:250px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12); pointer-events:none;">
+              <button class="remove-btn" onclick="removePhoto('${item.docId}')">✕ Remove</button>
+              <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:var(--accent);border-radius:4px;padding:3px 6px;font-size:11px;pointer-events:none;">⠿ DRAG</div>
+            `;
+            grid.appendChild(cell);
+          });
+
+          initDragReorder(grid);
+      });
+    }
+
+    // ========== DRAG & DROP REORDER ==========
+    function initDragReorder(grid) {
+      let dragSrc = null;
+
+      grid.addEventListener('dragstart', e => {
+        dragSrc = e.target.closest('[draggable]');
+        if (!dragSrc) return;
+        dragSrc.style.opacity = '0.4';
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      grid.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        const target = e.target.closest('[draggable]');
+        if (target && target !== dragSrc) {
+          const rect = target.getBoundingClientRect();
+          const after = e.clientX > rect.left + rect.width / 2;
+          if (after) {
+            grid.insertBefore(dragSrc, target.nextSibling);
+          } else {
+            grid.insertBefore(dragSrc, target);
+          }
         }
       });
-      await batch.commit();
-    }
-  }catch(e){ console.error('Legacy migration failed:', e); }
-  migrating = false;
-}
 
-/* =========================================================
-   RESERVATIONS
-========================================================= */
-function renderReservations(){
-  const list = document.getElementById('reservationsList');
-  if(!list || !appStarted) return;
-  const term = (document.getElementById('resSearch').value || '').toLowerCase().trim();
-  let mine = bookings.filter(b => !b.archived);
-  if(term) mine = mine.filter(b =>
-    (b.name||'').toLowerCase().includes(term) || (b.phone||'').toLowerCase().includes(term) ||
-    (b.bookingNumber||'').toLowerCase().includes(term) || (b.userEmail||'').toLowerCase().includes(term));
+      grid.addEventListener('dragend', e => {
+        if (dragSrc) dragSrc.style.opacity = '';
+        dragSrc = null;
 
-  const todayS = localStr(new Date());
-  const tm = new Date(); tm.setDate(tm.getDate() + 1);
-  const tomS = localStr(tm);
-  const groups = { Today:[], Tomorrow:[], Upcoming:[], Past:[] };
-  mine.forEach(b => {
-    if(!b.date) return;
-    if(b.date === todayS) groups.Today.push(b);
-    else if(b.date === tomS) groups.Tomorrow.push(b);
-    else if(b.date > tomS) groups.Upcoming.push(b);
-    else groups.Past.push(b);
-  });
-  const asc = (a,b) => a.date !== b.date ? a.date.localeCompare(b.date) : toMin(a.time) - toMin(b.time);
-  Object.keys(groups).forEach(k => groups[k].sort(k === 'Past' ? cmpDateTimeDesc : asc));
-  let html = '';
-  ['Today','Tomorrow','Upcoming','Past'].forEach(g => {
-    if(!groups[g].length) return;
-    html += `<div class="group-title">${g}<span class="cnt">${groups[g].length}</span></div>`;
-    html += groups[g].map(bookingCard).join('');
-  });
-  list.innerHTML = html || '<div style="color:#666;text-align:center;padding:40px;">No reservations yet.</div>';
-}
-function onSearch(){
-  renderReservations();
-  if(!document.getElementById('resSearch').value.trim()) return;
-  setTimeout(() => {
-    const m = document.querySelector('.bcard');
-    if(m){ document.querySelectorAll('.bcard').forEach(c => c.classList.remove('highlight')); m.classList.add('highlight'); m.scrollIntoView({ behavior:'smooth', block:'center' }); }
-  }, 100);
-}
-function bookingCard(b){
-  const cancelled = b.status === 'Cancelled', completed = b.status === 'Completed';
-  const canStatus = !cancelled && b.date <= localStr(new Date());
-  return `
-    <div class="bcard ${cancelled?'cancelled':''}" id="bk-${b.id}">
-      <div class="top">
-        <span class="bnum">#${esc(b.bookingNumber || '')}${b.manualEntry ? ' <span style="color:var(--text-muted);font-size:11px;">(added by you)</span>' : ''}</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="badge ${cancelled?'b-cancel':completed?'b-comp':b.status==='No-show'?'b-cancel':'b-active'}">${esc(b.status || 'Active')}</span>
-          <span class="badge ${isPaid(b)?'b-pay-y':'b-pay-n'}">${isPaid(b)?'Paid':'Not Paid'}</span>
-        </div>
-      </div>
-      <div class="name"><strong>${esc(b.name)}</strong> — ${esc(b.phone || '')}</div>
-      ${b.userEmail ? `<div class="info-row">${esc(b.userEmail)}</div>` : ''}
-      <div class="info-row"><strong>${fmtDate(b.date)}</strong> @ ${esc(b.time)} · ${b.duration || SLOT_MINUTES} min</div>
-      <div class="info-row" style="color:#999;">${esc(b.service || '')}</div>
-      <div class="info-row" style="color:var(--red-bright);font-family:Cinzel;font-size:16px;">${fmtMoney(b.total || 0)}</div>
-      ${cancelled ? `<div class="info-row" style="color:var(--text-muted);font-size:11px;margin-top:6px;">Cancelled by ${b.cancelledBy === 'client' ? 'client' : 'you'}</div>` : ''}
-      <div class="actions">
-        ${!cancelled ? `<button class="btn small danger" onclick="promptCancel('${b.id}')">Cancel</button>` : ''}
-        <button class="btn small ghost" onclick="promptPayment('${b.id}')">Payment</button>
-        ${canStatus ? `<button class="btn small ghost" onclick="promptStatus('${b.id}')">Status</button>` : ''}
-      </div>
-    </div>`;
-}
-function promptCancel(id){
-  openAM('Cancel Booking', 'Are you sure? This cannot be undone. The time slot will reopen for booking.', async () => {
-    const b = bookings.find(x => x.id === id);
-    try{
-      await db.collection('bookings').doc(id).update({ status:'Cancelled', cancelledBy:'admin' });
-      if(b && b.date && b.time) await db.collection('slots').doc(slotDocId(b.date, b.time)).delete().catch(() => {});
-      toast('Booking cancelled. Slot reopened.', 'red');
-    }catch(e){ toast('Failed: ' + e.message, 'red'); }
-    closeAM();
-  });
-}
-function promptPayment(id){
-  const b = bookings.find(x => x.id === id);
-  openAM('Payment Status', `
-    <label class="radio-opt"><input type="radio" name="pay" value="Made" ${isPaid(b)?'checked':''}> Payment Made</label>
-    <label class="radio-opt"><input type="radio" name="pay" value="No" ${!isPaid(b)?'checked':''}> Not Paid</label>`, async () => {
-    const val = document.querySelector('input[name="pay"]:checked')?.value || 'No';
-    try{ await db.collection('bookings').doc(id).update({ deposit: val }); toast('Payment status updated', 'green'); }
-    catch(e){ toast('Failed: ' + e.message, 'red'); }
-    closeAM();
-  });
-}
-function promptStatus(id){
-  openAM('Update Status', `
-    <label class="radio-opt"><input type="radio" name="st" value="Completed" checked> Completed</label>
-    <label class="radio-opt"><input type="radio" name="st" value="No-show"> No-show</label>
-    <label class="radio-opt"><input type="radio" name="st" value="Active"> Active (reset)</label>`, async () => {
-    const val = document.querySelector('input[name="st"]:checked')?.value || 'Active';
-    try{ await db.collection('bookings').doc(id).update({ status: val }); toast('Status updated', 'green'); }
-    catch(e){ toast('Failed: ' + e.message, 'red'); }
-    closeAM();
-  });
-}
-function clearPast(){
-  openAM('Clear Past Reservations', `
-    <p>Type <strong style="color:var(--red-bright);">CONFIRM</strong> to clear all past bookings from this list. They stay counted in Earnings and Clients. This only tidies up the reservations view.</p>
-    <input id="confirmField" placeholder="Type CONFIRM">`, async () => {
-    if(document.getElementById('confirmField').value !== 'CONFIRM'){ toast('You must type CONFIRM exactly', 'red'); return; }
-    const todayS = localStr(new Date());
-    const past = bookings.filter(b => !b.archived && b.date && b.date < todayS);
-    try{
-      for(let i = 0; i < past.length; i += 400){
+        // Save new order to Firestore
+        const cells = Array.from(grid.querySelectorAll('[draggable]'));
         const batch = db.batch();
-        past.slice(i, i + 400).forEach(b => batch.update(db.collection('bookings').doc(b.id), { archived:true }));
-        await batch.commit();
-      }
-      toast(`Cleared ${past.length} past bookings from the list`, 'green');
-    }catch(e){ toast('Failed: ' + e.message, 'red'); }
-    closeAM();
-  });
-}
-
-/* =========================================================
-   AVAILABILITY MATH (mirrors the booking page)
-========================================================= */
-function availFor(date){
-  const dayName = new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'long' });
-  if(vacations.some(v => (v.barberId === OWNER_BARBER_ID || v.barberId === 'global') && v.start <= date && v.end >= date)) return { closed:true, reason:'vacation' };
-  const ov = hourOverrides.find(o => o.barberId === OWNER_BARBER_ID && o.date === date);
-  const base = businessHours[dayName];
-  if(!ov && !base) return { closed:true, reason:'closed' };
-  const [oh, om] = ov ? parseTime24(ov.open) : parseTimeAmPm(base.open);
-  const [ch, cm] = ov ? parseTime24(ov.close) : parseTimeAmPm(base.close);
-  const blocked = [];
-  bookings.forEach(b => {
-    if(b.date !== date || b.status === 'Cancelled') return;
-    if(b.barberId && b.barberId !== OWNER_BARBER_ID) return;
-    const s = toMin(b.time); blocked.push([s, s + (b.duration || SLOT_MINUTES)]);
-  });
-  unavailable.forEach(u => {
-    if(u.date !== date) return;
-    if(u.barberId && u.barberId !== 'global' && u.barberId !== OWNER_BARBER_ID) return;
-    if(u.allDay){ blocked.push([0, 1440]); return; }
-    const [sh, sm] = parseTime24(u.startTime), [eh, em] = parseTime24(u.endTime);
-    blocked.push([sh*60 + sm, eh*60 + em]);
-  });
-  return { closed:false, openMin: oh*60 + om, closeMin: ch*60 + cm, blocked };
-}
-function openTimes(date){
-  const av = availFor(date);
-  if(av.closed) return [];
-  const isToday = date === localStr(new Date());
-  const nowMin = new Date().getHours()*60 + new Date().getMinutes();
-  const out = [];
-  for(let t = av.openMin; t + SLOT_MINUTES <= av.closeMin + 1; t += SLOT_MINUTES){
-    if(isToday && t <= nowMin) continue;
-    if(av.blocked.some(r => !(t + SLOT_MINUTES <= r[0] || t >= r[1]))) continue;
-    out.push(t);
-  }
-  return out;
-}
-function bookingsInWindow(dateFrom, dateTo, minFrom, minTo){
-  return bookings.filter(b => {
-    if(b.status === 'Cancelled' || b.archived) return false;
-    if(b.date < dateFrom || b.date > dateTo) return false;
-    const s = toMin(b.time), e = s + (b.duration || SLOT_MINUTES);
-    return !(e <= minFrom || s >= minTo);
-  });
-}
-function showConflictModal(conflicts, intro){
-  const list = conflicts.map(b => `<div style="padding:8px 0;border-bottom:1px solid var(--border);color:#ddd;font-size:13px;"><strong>#${esc(b.bookingNumber)}</strong> — ${esc(b.name)} · ${esc(b.phone || '')}<br>${fmtDate(b.date)} @ ${esc(b.time)}</div>`).join('');
-  openAM('Booking Conflict', `<p>${intro}</p>${list}`, () => {
-    closeAM(); showSection('reservations');
-    setTimeout(() => {
-      const el = document.getElementById('bk-' + conflicts[0].id);
-      if(el){ document.querySelectorAll('.bcard').forEach(c => c.classList.remove('highlight')); el.classList.add('highlight'); el.scrollIntoView({ behavior:'smooth', block:'center' }); }
-    }, 300);
-  }, 'Go to Reservations');
-}
-
-/* =========================================================
-   GENERIC CALENDAR
-========================================================= */
-const CAL = {};
-const calMonths = {};
-function registerCalendars(){
-  CAL.ho = { wrap:'hoCalendar', input:'hoDate', months:3,
-    off: ds => ds < localStr(new Date()),
-    mark: ds => hourOverrides.some(o => o.barberId === OWNER_BARBER_ID && o.date === ds) ? 'ho-dot' : '' };
-  CAL.ua = { wrap:'uaCalendar', input:'uaDate', months:3,
-    off: ds => ds < localStr(new Date()),
-    mark: ds => (unavailable.some(u => u.date === ds) || vacations.some(v => v.start <= ds && v.end >= ds)) ? 'marked' : '' };
-  CAL.ar = { wrap:'arCalendar', input:'arDate', months:2,
-    off: ds => ds < localStr(new Date()) || availFor(ds).closed,
-    full: ds => openTimes(ds).length === 0,
-    after: () => rebuildArTimes() };
-}
-function drawAllCals(){ ['ho','ua','ar'].forEach(drawCal); }
-function calShift(key, dir){
-  const n = new Date(), c = CAL[key];
-  const min = new Date(n.getFullYear(), n.getMonth(), 1), max = new Date(n.getFullYear(), n.getMonth() + c.months, 1);
-  const cur = calMonths[key] || min;
-  const next = new Date(cur.getFullYear(), cur.getMonth() + dir, 1);
-  if(next < min || next > max) return;
-  calMonths[key] = next; drawCal(key);
-}
-function calPick(key, ds){
-  document.getElementById(CAL[key].input).value = ds;
-  drawCal(key);
-  if(CAL[key].after) CAL[key].after();
-}
-function drawCal(key){
-  const c = CAL[key]; if(!c) return;
-  const wrap = document.getElementById(c.wrap); if(!wrap) return;
-  const n = new Date();
-  const min = new Date(n.getFullYear(), n.getMonth(), 1), max = new Date(n.getFullYear(), n.getMonth() + c.months, 1);
-  if(!calMonths[key]) calMonths[key] = min;
-  const m = calMonths[key], y = m.getFullYear(), mo = m.getMonth();
-  const startDow = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
-  const sel = document.getElementById(c.input).value;
-  let html = `<div class="cal-head"><button type="button" onclick="calShift('${key}',-1)" ${m <= min ? 'disabled' : ''}>‹</button>
-    <span class="cal-title">${m.toLocaleString('en-US', { month:'long', year:'numeric' })}</span>
-    <button type="button" onclick="calShift('${key}',1)" ${m >= max ? 'disabled' : ''}>›</button></div>
-    <div class="cal-grid">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d => `<div class="cal-dow">${d}</div>`).join('')}${'<div class="cal-day blank"></div>'.repeat(startDow)}`;
-  for(let d = 1; d <= days; d++){
-    const ds = localStr(new Date(y, mo, d));
-    let cls = 'cal-day', click = '';
-    if(c.off(ds)) cls += ' muted';
-    else if(c.full && c.full(ds)) cls += ' full';
-    else { if(ds === sel) cls += ' selected'; click = ` onclick="calPick('${key}','${ds}')"`; }
-    if(c.mark) { const mk = c.mark(ds); if(mk) cls += ' ' + mk; }
-    html += `<div class="${cls}"${click}>${d}</div>`;
-  }
-  wrap.innerHTML = html + '</div>';
-}
-
-/* =========================================================
-   ADD RESERVATION
-========================================================= */
-function openAddReservation(){
-  const svcOpts = SERVICES.map(g => `<optgroup label="${g[0]}">${g[1].map(s => `<option value="${esc(s[0])}" data-p="${s[1]}">${esc(s[0])} — ${fmtMoney(s[1])}</option>`).join('')}</optgroup>`).join('');
-  openAM('Add Reservation', `
-    <div class="field"><label for="arName">Client Name</label><input id="arName" placeholder="Full name"></div>
-    <div class="two-col">
-      <div class="field"><label for="arPhone">Phone Number</label><input id="arPhone" placeholder="(876) 000-0000"></div>
-      <div class="field"><label for="arEmail">Email <span style="color:#666;text-transform:none;letter-spacing:0;">(optional)</span></label><input id="arEmail" type="email" placeholder="client@email.com"></div>
-    </div>
-    <div class="field"><label for="arService">Service</label>
-      <select id="arService" onchange="onArServiceChange()"><option value="">Select a service…</option>${svcOpts}</select></div>
-    <div class="field"><label for="arTotal">Total (JMD)</label><input type="number" id="arTotal" min="0" step="100" placeholder="0"></div>
-    <div class="field"><label>Pick a Date</label><div class="cal" id="arCalendar"></div><input type="hidden" id="arDate"></div>
-    <div class="field"><label>Pick a Time</label>
-      <div class="time-grid" id="arTimes"><div class="time-empty">Pick a date to see available times.</div></div>
-      <input type="hidden" id="arTime"></div>`, submitAddReservation, 'Confirm Booking');
-  document.querySelector('#actionModal .modal').classList.add('modal-wide');
-  calMonths.ar = null;
-  drawCal('ar');
-}
-function onArServiceChange(){
-  const o = document.getElementById('arService').selectedOptions[0];
-  if(o && o.dataset.p) document.getElementById('arTotal').value = o.dataset.p;
-}
-function rebuildArTimes(){
-  const c = document.getElementById('arTimes'), date = document.getElementById('arDate').value;
-  document.getElementById('arTime').value = '';
-  if(!date){ c.innerHTML = '<div class="time-empty">Pick a date to see available times.</div>'; return; }
-  const times = openTimes(date);
-  c.innerHTML = times.length
-    ? times.map(t => `<button type="button" class="time-slot" onclick="pickArTime('${fmtMins(t)}',this)">${fmtMins(t)}</button>`).join('')
-    : '<div class="time-empty">No slots available on this date.</div>';
-}
-function pickArTime(t, btn){
-  document.getElementById('arTime').value = t;
-  document.querySelectorAll('#arTimes .time-slot').forEach(el => el.classList.remove('selected'));
-  btn.classList.add('selected');
-}
-async function submitAddReservation(){
-  const name = document.getElementById('arName').value.trim();
-  const phone = document.getElementById('arPhone').value.trim();
-  const email = document.getElementById('arEmail').value.trim();
-  const service = document.getElementById('arService').value;
-  const total = Number(document.getElementById('arTotal').value) || 0;
-  const date = document.getElementById('arDate').value;
-  const time = document.getElementById('arTime').value;
-  if(!name) return toast("Enter the client's name", 'red');
-  if(!phone) return toast('Enter a phone number', 'red');
-  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('Enter a valid email, or leave it blank', 'red');
-  if(!service) return toast('Select a service', 'red');
-  if(!date) return toast('Pick a date', 'red');
-  if(!time) return toast('Pick a time', 'red');
-  const btn = document.getElementById('modalConfirm'); btn.disabled = true; btn.textContent = 'Booking…';
-  const bookingNumber = name.substring(0,2).toUpperCase() + Math.floor(1000 + Math.random()*9000);
-  try{
-    const slotRef = db.collection('slots').doc(slotDocId(date, time));
-    await db.runTransaction(async tx => {
-      if((await tx.get(slotRef)).exists) throw new Error('That time was just booked. Pick another.');
-      const bref = db.collection('bookings').doc();
-      tx.set(slotRef, { barberId: OWNER_BARBER_ID, date, time, duration: SLOT_MINUTES, bookingId: bref.id, uid: null, createdBy:'admin', createdAt: new Date().toISOString() });
-      tx.set(bref, {
-        uid:null, userEmail: email, isGuest:true, manualEntry:true, createdBy:'admin', bookingNumber, name, phone, date, time,
-        service, duration: SLOT_MINUTES, total, deposit:'No', status:'Active', cancelledBy:null,
-        barberId: OWNER_BARBER_ID, barber: (owner && owner.name) || 'House of Kutz',
-        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        cells.forEach((cell, index) => {
+          const docId = cell.dataset.docId;
+          if (docId) {
+            batch.update(db.collection('gallery').doc(docId), { sortOrder: index });
+          }
+        });
+        batch.commit()
+          .then(() => showToast('✅ Photo order saved.'))
+          .catch(err => showToast('❌ Failed to save order.', false));
       });
-    });
-    closeAM(); toast('Reservation added for ' + name, 'green'); showSection('reservations');
-  }catch(e){ toast(e.message, 'red'); btn.disabled = false; btn.textContent = 'Confirm Booking'; rebuildArTimes(); drawCal('ar'); }
-}
 
-/* =========================================================
-   DAYS AVAILABILITY
-========================================================= */
-function toggleUaTimes(){ document.getElementById('uaTimes').style.display = document.getElementById('uaAllDay').checked ? 'none' : 'grid'; }
+      // Touch support (long-press drag)
+      let touchDragEl = null, touchClone = null, touchOffsetX = 0, touchOffsetY = 0, longPressTimer = null;
 
-function renderHourOverrides(){
-  const list = document.getElementById('hourOverrideList'); if(!list) return;
-  const mine = hourOverrides.filter(o => o.barberId === OWNER_BARBER_ID).sort((a,b) => (a.date||'').localeCompare(b.date||''));
-  list.innerHTML = mine.length ? mine.map(o => `
-    <div class="unavail-item"><div class="info"><strong>${fmtDate(o.date)}</strong> · ${fmtHHMM(o.open)} – ${fmtHHMM(o.close)}<small>Custom hours</small></div>
-    <button class="btn small danger" onclick="removeDoc('hourOverrides','${o.id}','Back to normal hours')">Remove</button></div>`).join('')
-    : '<div style="color:#666;padding:20px;">No hour extensions set. Every day uses the shop hours.</div>';
-}
-async function addHourOverride(){
-  const date = document.getElementById('hoDate').value;
-  const open = document.getElementById('hoOpen').value, close = document.getElementById('hoClose').value;
-  if(!date) return toast('Pick a date', 'red');
-  if(!open || !close) return toast('Enter open and close times', 'red');
-  if(open >= close) return toast('Close time must be after open time', 'red');
-  const [oh, om] = parseTime24(open), [ch, cm] = parseTime24(close);
-  const lo = oh*60 + om, hi = ch*60 + cm;
-  const outside = bookings.filter(b => {
-    if(b.status === 'Cancelled' || b.archived || b.date !== date) return false;
-    const s = toMin(b.time), e = s + (b.duration || SLOT_MINUTES);
-    return s < lo || e > hi;
-  });
-  if(outside.length) return showConflictModal(outside, `That window would leave ${outside.length} existing booking(s) outside your hours:`);
-  try{
-    await db.collection('hourOverrides').doc(OWNER_BARBER_ID + '_' + date).set({ barberId: OWNER_BARBER_ID, date, open, close, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-    document.getElementById('hoDate').value = '';
-    toast('Hours updated for ' + fmtDate(date), 'green');
-  }catch(e){ toast('Failed: ' + e.message, 'red'); }
-}
-function renderUnavailable(){
-  const list = document.getElementById('unavailList'); if(!list) return;
-  const mine = unavailable.filter(u => !u.barberId || u.barberId === OWNER_BARBER_ID || u.barberId === 'global').sort((a,b) => (a.date||'').localeCompare(b.date||''));
-  list.innerHTML = mine.length ? mine.map(u => `
-    <div class="unavail-item"><div class="info"><strong>${fmtDate(u.date)}</strong> · ${u.allDay ? 'All Day' : fmtHHMM(u.startTime) + ' – ' + fmtHHMM(u.endTime)}
-    <small>${(!u.barberId || u.barberId === 'global') ? 'SHOP-WIDE' : 'You'}</small></div>
-    <button class="btn small danger" onclick="removeDoc('unavailableDays','${u.id}','Removed')">Remove</button></div>`).join('')
-    : '<div style="color:#666;padding:20px;">No unavailable days set.</div>';
-}
-async function addUnavailable(){
-  const date = document.getElementById('uaDate').value;
-  const allDay = document.getElementById('uaAllDay').checked;
-  const startTime = document.getElementById('uaStart').value, endTime = document.getElementById('uaEnd').value;
-  if(!date) return toast('Pick a date on the calendar', 'red');
-  if(!allDay && (!startTime || !endTime)) return toast('Enter start and end times', 'red');
-  if(!allDay && startTime >= endTime) return toast('End time must be after start time', 'red');
-  let lo = 0, hi = 1440;
-  if(!allDay){ const [sh, sm] = parseTime24(startTime), [eh, em] = parseTime24(endTime); lo = sh*60 + sm; hi = eh*60 + em; }
-  const conflicts = bookingsInWindow(date, date, lo, hi);
-  if(conflicts.length) return showConflictModal(conflicts, `Cannot add: you have ${conflicts.length} booking(s) in that window. Contact the client and cancel first.`);
-  try{
-    await db.collection('unavailableDays').add({ barberId: OWNER_BARBER_ID, date, allDay, startTime: allDay ? null : startTime, endTime: allDay ? null : endTime, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-    document.getElementById('uaDate').value = ''; document.getElementById('uaAllDay').checked = true; toggleUaTimes();
-    toast('Unavailable day added', 'green');
-  }catch(e){ toast('Failed: ' + e.message, 'red'); }
-}
-function renderVacations(){
-  const list = document.getElementById('vacationList'); if(!list) return;
-  const mine = vacations.filter(v => v.barberId === OWNER_BARBER_ID || v.barberId === 'global').sort((a,b) => (a.start||'').localeCompare(b.start||''));
-  list.innerHTML = mine.length ? mine.map(v => `
-    <div class="vacation-item"><div class="info"><strong>${fmtDate(v.start)} → ${fmtDate(v.end)}</strong>
-    ${v.showReturnDate ? ' · <span style="color:var(--blue);">Clients see return date</span>' : ''}
-    ${v.message ? `<small style="color:var(--text-dim);">"${esc(v.message)}"</small>` : ''}
-    <small>${v.barberId === 'global' ? 'SHOP-WIDE' : 'You'}</small></div>
-    <button class="btn small danger" onclick="removeDoc('unavailableDays','${v.id}','Vacation removed')">Remove</button></div>`).join('')
-    : '<div style="color:#666;padding:20px;">No vacations set.</div>';
-}
-async function addVacation(){
-  const start = document.getElementById('vacStart').value, end = document.getElementById('vacEnd').value;
-  const showReturnDate = document.getElementById('vacShowReturn').checked;
-  const message = document.getElementById('vacMessage').value.trim().slice(0, 80);
-  if(!start || !end) return toast('Pick start and end dates', 'red');
-  if(end < start) return toast('End date must be after start date', 'red');
-  const conflicts = bookingsInWindow(start, end, 0, 1440);
-  if(conflicts.length) return showConflictModal(conflicts, `Cannot add: you have ${conflicts.length} booking(s) in that range. Contact the client and cancel first.`);
-  try{
-    await db.collection('unavailableDays').add({ barberId: OWNER_BARBER_ID, start, end, type:'vacation', showReturnDate, message: message || null, allDay:true, date:start, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
-    ['vacStart','vacEnd','vacMessage'].forEach(i => document.getElementById(i).value = '');
-    document.getElementById('vacShowReturn').checked = true;
-    toast('Vacation added', 'green');
-  }catch(e){ toast('Failed: ' + e.message, 'red'); }
-}
-async function removeDoc(col, id, msg){
-  try{ await db.collection(col).doc(id).delete(); toast(msg, 'green'); }
-  catch(e){ toast('Failed: ' + e.message, 'red'); }
-}
+      grid.addEventListener('touchstart', e => {
+        const cell = e.target.closest('[draggable]');
+        if (!cell) return;
+        longPressTimer = setTimeout(() => {
+          touchDragEl = cell;
+          const rect = cell.getBoundingClientRect();
+          touchOffsetX = e.touches[0].clientX - rect.left;
+          touchOffsetY = e.touches[0].clientY - rect.top;
+          touchClone = cell.cloneNode(true);
+          touchClone.style.cssText = `position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;opacity:0.7;z-index:9999;pointer-events:none;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.4);transition:none;`;
+          document.body.appendChild(touchClone);
+          cell.style.opacity = '0.3';
+          navigator.vibrate && navigator.vibrate(50);
+        }, 400);
+      }, { passive: true });
 
-/* =========================================================
-   EARNINGS / CLIENTS
-========================================================= */
-function renderEarnings(){
-  const done = bookings.filter(b => b.status === 'Completed');
-  const t0 = new Date(); t0.setHours(0,0,0,0);
-  const wk = new Date(t0); wk.setDate(wk.getDate() - t0.getDay());
-  const mo = new Date(t0.getFullYear(), t0.getMonth(), 1);
-  const sum = a => a.reduce((s,b) => s + (Number(b.total) || 0), 0);
-  const dOf = b => new Date(b.date + 'T00:00:00');
-  document.getElementById('earnToday').textContent = fmtMoney(sum(done.filter(b => b.date === localStr(t0))));
-  document.getElementById('earnWeek').textContent = fmtMoney(sum(done.filter(b => b.date && dOf(b) >= wk)));
-  document.getElementById('earnMonth').textContent = fmtMoney(sum(done.filter(b => b.date && dOf(b) >= mo)));
-  const list = done.slice().sort(cmpDateTimeDesc).slice(0, 30);
-  document.getElementById('earnBreakdown').innerHTML = list.length ? list.map(b => `
-    <div class="unavail-item"><div class="info"><strong>${fmtDate(b.date)}</strong> · ${esc(b.time)} · ${esc(b.name)}<small>${esc(b.service || '')}</small></div>
-    <div style="color:var(--red-bright);font-family:Cinzel;font-size:18px;">${fmtMoney(b.total || 0)}</div></div>`).join('')
-    : '<div style="color:#666;padding:20px;">No completed cuts yet. Mark bookings as Completed to see them here.</div>';
-}
-function renderClients(){
-  const map = {};
-  bookings.forEach(b => {
-    const key = b.phone ? ('p:' + String(b.phone).replace(/\D/g,'')) : (b.uid || ('n:' + b.name));
-    if(!map[key]) map[key] = { name:b.name || '—', phone:b.phone || '', email:'', count:0, spent:0 };
-    map[key].count++;
-    if(b.status !== 'Cancelled') map[key].spent += Number(b.total) || 0;
-    if(b.name) map[key].name = b.name; if(b.phone) map[key].phone = b.phone; if(b.userEmail) map[key].email = b.userEmail;
-  });
-  const rows = Object.values(map).sort((a,b) => b.count - a.count || b.spent - a.spent);
-  document.getElementById('clientsList').innerHTML = rows.length
-    ? `<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th style="text-align:center;">Bookings</th><th style="text-align:right;">Total Spent</th></tr></thead><tbody>
-      ${rows.map(c => `<tr><td>${esc(c.name)}</td><td style="color:var(--text-dim);">${esc(c.email)}</td><td style="color:var(--text-dim);">${esc(c.phone)}</td><td style="text-align:center;">${c.count}</td><td style="text-align:right;color:var(--red-bright);font-family:Cinzel;">${fmtMoney(c.spent)}</td></tr>`).join('')}</tbody></table>`
-    : '<div style="color:#666;text-align:center;padding:20px;">No clients yet.</div>';
-}
+      grid.addEventListener('touchmove', e => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+        if (!touchDragEl) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        touchClone.style.top = (touch.clientY - touchOffsetY) + 'px';
+        touchClone.style.left = (touch.clientX - touchOffsetX) + 'px';
+        // Find element underneath
+        touchClone.style.display = 'none';
+        const el = document.elementFromPoint(touch.clientX, touch.clientY);
+        touchClone.style.display = '';
+        const target = el && el.closest('[draggable]');
+        if (target && target !== touchDragEl && target.parentElement === grid) {
+          const rect = target.getBoundingClientRect();
+          const after = touch.clientX > rect.left + rect.width / 2;
+          if (after) grid.insertBefore(touchDragEl, target.nextSibling);
+          else grid.insertBefore(touchDragEl, target);
+        }
+      }, { passive: false });
 
-/* =========================================================
-   MY PROFILE
-========================================================= */
-function fillProfile(fillInputs){
-  if(!currentUser) return;
-  document.getElementById('profPhoto').src = (owner && owner.photoURL) || currentUser.photoURL || PLACEHOLDER_PIC;
-  document.getElementById('profEmail').value = (owner && owner.email) || currentUser.email || '';
-  if(fillInputs){
-    document.getElementById('profName').value = (owner && owner.name) || currentUser.displayName || '';
-    document.getElementById('profSpecialty').value = (owner && owner.specialty) || '';
-  }
-}
-async function saveProfile(){
-  const name = document.getElementById('profName').value.trim();
-  const specialty = document.getElementById('profSpecialty').value.trim();
-  if(!name) return toast('Please enter a display name', 'red');
-  try{
-    await db.collection('barbers').doc(OWNER_BARBER_ID).set({ name, specialty, uid: currentUser.uid, active:true }, { merge:true });
-    const stale = bookings.filter(b => b.barber !== name);
-    for(let i = 0; i < stale.length; i += 400){
-      const batch = db.batch();
-      stale.slice(i, i + 400).forEach(b => batch.update(db.collection('bookings').doc(b.id), { barber: name }));
-      await batch.commit().catch(() => {});
+      const endTouch = () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+        if (!touchDragEl) return;
+        touchDragEl.style.opacity = '';
+        touchClone && touchClone.remove();
+        touchClone = null;
+        // Save order
+        const cells = Array.from(grid.querySelectorAll('[draggable]'));
+        const batch = db.batch();
+        cells.forEach((cell, index) => {
+          const docId = cell.dataset.docId;
+          if (docId) batch.update(db.collection('gallery').doc(docId), { sortOrder: index });
+        });
+        batch.commit()
+          .then(() => showToast('✅ Photo order saved.'))
+          .catch(() => showToast('❌ Failed to save order.', false));
+        touchDragEl = null;
+      };
+
+      grid.addEventListener('touchend', endTouch, { passive: true });
+      grid.addEventListener('touchcancel', endTouch, { passive: true });
     }
-    toast('Profile saved', 'green');
-  }catch(e){ toast('Failed: ' + e.message, 'red'); }
-}
-async function uploadProfilePhoto(e){
-  const file = e.target.files[0]; if(!file) return;
-  try{
-    toast('Uploading photo…');
-    const snap = await storage.ref('barbers/' + OWNER_BARBER_ID + '/profile_' + Date.now()).put(file);
-    const url = await snap.ref.getDownloadURL();
-    await db.collection('barbers').doc(OWNER_BARBER_ID).set({ photoURL:url, uid: currentUser.uid, active:true }, { merge:true });
-    document.getElementById('profPhoto').src = url;
-    toast('Photo updated', 'green');
-  }catch(err){ toast('Upload failed: ' + err.message, 'red'); }
-  e.target.value = '';
-}
 
-/* =========================================================
-   GALLERY
-========================================================= */
-let galFiles = [];
-function setupUploads(){
-  const input = document.getElementById('galFile'), drop = document.getElementById('galDrop');
-  input.addEventListener('change', e => setGalFiles(e.target.files));
-  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); }));
-  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); }));
-  drop.addEventListener('drop', e => setGalFiles(e.dataTransfer.files));
-}
-function setGalFiles(fileList){
-  galFiles = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
-  const grid = document.getElementById('galPreviewGrid'), label = document.getElementById('galDropLabel');
-  if(!galFiles.length){ grid.innerHTML = ''; grid.classList.remove('on'); label.textContent = 'Drop images here or click to browse (you can select multiple)'; return; }
-  grid.innerHTML = galFiles.map(f => `<img src="${URL.createObjectURL(f)}" alt="">`).join('');
-  grid.classList.add('on');
-  label.textContent = galFiles.length + (galFiles.length > 1 ? ' images selected' : ' image selected');
-}
-async function uploadGalleryPhotos(){
-  if(!galFiles.length) return toast('Choose at least one image first', 'red');
-  const bar = document.getElementById('galProgressBar'), wrap = document.getElementById('galProgress');
-  wrap.classList.add('on'); bar.style.width = '0%';
-  let maxOrder = Math.max(0, ...gallery.map(g => g.sortOrder || 0));
-  const total = galFiles.length; let ok = 0, failed = 0;
-  for(const file of galFiles){
-    try{
-      const snap = await storage.ref(`gallery/${Date.now()}_${Math.random().toString(36).slice(2)}_${file.name}`).put(file);
-      const url = await snap.ref.getDownloadURL();
-      maxOrder += 1;
-      await db.collection('gallery').add({ url, category:'HOUSE OF KUTZ', sortOrder:maxOrder, uploadedAt: firebase.firestore.FieldValue.serverTimestamp() });
-      ok++;
-    }catch(e){ failed++; }
-    bar.style.width = (((ok + failed) / total) * 100) + '%';
-  }
-  if(failed) toast(`${ok} of ${total} photos uploaded, ${failed} failed`, 'red');
-  else toast(ok + (ok > 1 ? ' photos uploaded' : ' photo uploaded'), 'green');
-  setGalFiles([]); document.getElementById('galFile').value = '';
-  wrap.classList.remove('on'); bar.style.width = '0%';
-}
-function renderGallery(){
-  const list = document.getElementById('galList');
-  if(!gallery.length){ list.innerHTML = '<div style="color:#666;padding:20px;">No photos yet.</div>'; return; }
-  list.innerHTML = `<div class="gal-grid" id="galGrid">${gallery.map(g => `<div class="gal-item" draggable="true" data-id="${g.id}"><img src="${esc(g.url)}" alt="Gallery photo"><button class="rm" onclick="removePhoto('${g.id}')" aria-label="Remove photo">×</button></div>`).join('')}</div>`;
-  attachDragDrop(document.getElementById('galGrid'));
-}
-function removePhoto(id){
-  openAM('Remove Photo', '<p>Delete this photo permanently?</p>', async () => {
-    try{ await db.collection('gallery').doc(id).delete(); toast('Photo removed', 'green'); }
-    catch(e){ toast('Failed: ' + e.message, 'red'); }
-    closeAM();
-  }, 'Remove');
-}
-function attachDragDrop(grid){
-  let dragged = null;
-  const commit = async () => {
-    const batch = db.batch();
-    [...grid.children].forEach((el, i) => batch.update(db.collection('gallery').doc(el.dataset.id), { sortOrder: i + 1 }));
-    try{ await batch.commit(); toast('Order saved', 'green'); }catch(e){ toast('Failed to save order', 'red'); }
-  };
-  const moveOver = (target, x, y) => {
-    if(!target || target === dragged || target.parentElement !== grid) return;
-    const r = target.getBoundingClientRect();
-    const after = (y > r.top + r.height / 2) || (y >= r.top && y <= r.bottom && x > r.left + r.width / 2);
-    grid.insertBefore(dragged, after ? target.nextSibling : target);
-  };
-  grid.querySelectorAll('.gal-item').forEach(el => {
-    el.addEventListener('dragstart', () => { dragged = el; el.classList.add('dragging'); });
-    el.addEventListener('dragend', async () => { el.classList.remove('dragging'); if(dragged) await commit(); dragged = null; });
-    el.addEventListener('dragover', e => { e.preventDefault(); if(dragged) moveOver(el, e.clientX, e.clientY); });
-    let timer = null;
-    el.addEventListener('touchstart', () => { timer = setTimeout(() => { dragged = el; el.classList.add('dragging'); }, 400); }, { passive:true });
-    el.addEventListener('touchmove', e => {
-      if(!dragged){ clearTimeout(timer); return; }
-      e.preventDefault();
-      const t = e.touches[0], under = document.elementFromPoint(t.clientX, t.clientY);
-      moveOver(under && under.closest('.gal-item'), t.clientX, t.clientY);
-    }, { passive:false });
-    el.addEventListener('touchend', async () => { clearTimeout(timer); if(dragged){ dragged.classList.remove('dragging'); await commit(); dragged = null; } });
-  });
-}
-</script>
+    function removePhoto(docId) {
+      if (!confirm("Remove this photo?")) return;
+      db.collection('gallery').doc(docId).delete()
+        .then(() => showToast('🗑 Photo removed.'))
+        .catch((error) => alert('Error removing photo: ' + error.message));
+    }
+
+    // ========== RESERVATIONS ==========
+    function loadReservations() {
+      const reservationsContainer = document.getElementById('reservationsList');
+      db.collection('bookings').orderBy("date", "asc").onSnapshot(snapshot => {
+        reservationsContainer.innerHTML = '';
+
+        if (snapshot.empty) {
+          reservationsContainer.innerHTML = "<p style='color:#888;text-align:center;'>No reservations found.</p>";
+          return;
+        }
+
+        const now = new Date();
+        const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+        const tomorrow = new Date(now);
+        tomorrow.setDate(todayD + 1);
+
+        const todayList = [], tomorrowList = [], upcomingList = [], pastList = [];
+
+        snapshot.forEach(doc => {
+          const booking = doc.data();
+          if (typeof booking.date !== "string") return;
+
+          const [y, m, d] = booking.date.split('-').map(Number);
+          const bDate = new Date(y, m - 1, d);
+          const bY = bDate.getFullYear(), bM = bDate.getMonth(), bD = bDate.getDate();
+
+          const formattedDate = bDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+          const bookingWithSort = { id: doc.id, ...booking, date: formattedDate, timeSort: convertTimeToMinutes(booking.time) };
+
+          if (bY === todayY && bM === todayM && bD === todayD) todayList.push(bookingWithSort);
+          else if (bY === tomorrow.getFullYear() && bM === tomorrow.getMonth() && bD === tomorrow.getDate()) tomorrowList.push(bookingWithSort);
+          else if (bDate > tomorrow) upcomingList.push(bookingWithSort);
+          else if (bDate < new Date(todayY, todayM, todayD)) pastList.push(bookingWithSort);
+        });
+
+        const sortByTime = (a, b) => a.timeSort - b.timeSort;
+        todayList.sort(sortByTime); tomorrowList.sort(sortByTime);
+        upcomingList.sort(sortByTime); pastList.sort(sortByTime);
+
+        function renderGroup(title, list, badgeClass) {
+          if (!list.length) return;
+          reservationsContainer.innerHTML += `<div class="reservation-group">${title}</div>`;
+          list.forEach(booking => {
+            const isCancelled = booking.status === 'Cancelled';
+            reservationsContainer.innerHTML += `
+              <div class="reservation-card" data-id="${booking.id}" style="${isCancelled ? 'opacity:0.7; border-left:4px solid #e53935;' : ''}">
+                <div class="reservation-header">
+                  <h3>${booking.name}</h3>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    ${isCancelled ? `<span class="badge" style="background:#e53935;">CANCELLED BY ${(booking.cancelledBy === 'client' ? 'CLIENT' : 'ADMIN')}</span>` : `<span class="badge ${badgeClass}">${title}</span>`}
+                  </div>
+                </div>
+                <p style="font-size:14px; margin:4px 0;"><strong>Booking #:</strong> ${booking.bookingNumber || "N/A"}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Phone:</strong> ${booking.phone}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Date:</strong> ${booking.date}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Time:</strong> ${booking.time}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Service:</strong> ${booking.service}</p>
+                ${booking.total ? `<p style="font-size:14px; margin:4px 0;"><strong>💰 Total Cost:</strong> <span style="color:#1a7a1a; font-weight:700; font-size:15px;">$${Number(booking.total).toLocaleString()}</span></p>` : ''}
+                <p style="font-size:14px; margin:4px 0;"><strong>💵 Payment:</strong> ${booking.deposit || "No"}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Status:</strong>
+                  <span class="${booking.status === 'Completed' ? 'status-completed' : booking.status === 'Cancelled' ? 'status-not' : booking.status === 'Not Completed' ? 'status-not' : 'status-none'}">
+                    ${booking.status || "Not Set"}${booking.status === 'Cancelled' ? ` — <strong>CANCELLED BY ${(booking.cancelledBy === 'client' ? 'CLIENT' : 'ADMIN')}</strong>` : ''}
+                  </span>
+                </p>
+                <div class="action-buttons">
+                  ${!isCancelled
+                    ? `<button class="cancel-btn" onclick="cancelReservation('${booking.id}')">✕ Cancel</button>`
+                    : `<button class="cancel-btn" disabled style="opacity:0.4; cursor:not-allowed;">✕ Cancelled</button>`
+                  }
+                  <button class="deposit-btn" onclick="updateDeposit('${booking.id}')">Payment</button>
+                  ${title === "Today" && !isCancelled ? `<button class="status-btn" onclick="updateStatus('${booking.id}')">Status</button>` : ""}
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        renderGroup("Today", todayList, "today");
+        renderGroup("Tomorrow", tomorrowList, "tomorrow");
+        renderGroup("Upcoming", upcomingList, "upcoming");
+        renderGroup("Past", pastList, "past");
+      });
+    }
+
+    function convertTimeToMinutes(timeStr) {
+      if (!timeStr) return 0;
+      const timeParts = timeStr.trim().split(' ');
+      if (timeParts.length !== 2) return 0;
+      const [time, period] = timeParts;
+      const [hours, minutes] = time.split(':').map(Number);
+      if (isNaN(hours) || isNaN(minutes)) return 0;
+      let totalMinutes = (hours * 60) + minutes;
+      if (period.toUpperCase() === 'PM' && hours !== 12) totalMinutes += (12 * 60);
+      if (period.toUpperCase() === 'AM' && hours === 12) totalMinutes -= (12 * 60);
+      return totalMinutes;
+    }
+
+    function searchReservations() {
+      const query = document.getElementById("reservationSearch").value.toLowerCase();
+      document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+      if (!query) return;
+
+      const cards = document.querySelectorAll(".reservation-card");
+      for (let card of cards) {
+        if (card.innerText.toLowerCase().includes(query)) {
+          card.classList.add("highlighted");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          break;
+        }
+      }
+    }
+
+    function clearReservations() {
+      const confirmInput = document.getElementById('clearInput').value.trim();
+      if (confirmInput !== 'CONFIRM') { alert('TYPE "CONFIRM" TO CLEAR PAST RESERVATIONS.'); return; }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      db.collection('bookings').get().then(snapshot => {
+        const batch = db.batch();
+        snapshot.forEach(doc => {
+          const booking = doc.data();
+          if (booking.date && typeof booking.date === "string") {
+            const [year, month, day] = booking.date.split('-').map(Number);
+            const bookingDate = new Date(year, month - 1, day);
+            bookingDate.setHours(0, 0, 0, 0);
+            if (bookingDate < today) batch.delete(doc.ref);
+          }
+        });
+        return batch.commit();
+      }).then(() => {
+        showToast('✅ Past reservations cleared.');
+        document.getElementById('clearInput').value = '';
+      }).catch(err => {
+        console.error(err);
+        alert("Failed to clear past reservations.");
+      });
+    }
+
+    function cancelReservation(orderId) {
+      document.getElementById('adminCancelBookingId').value = orderId;
+      document.getElementById('adminCancelModal').style.display = 'flex';
+    }
+
+    function confirmAdminCancel() {
+      const orderId = document.getElementById('adminCancelBookingId').value;
+      if (!orderId) return;
+      db.collection("bookings").doc(orderId).update({ status: 'Cancelled', cancelledBy: 'admin' })
+        .then(() => { closeAdminCancelModal(); showToast('🗑 Booking cancelled.'); })
+        .catch(err => { closeAdminCancelModal(); alert("Failed to cancel: " + err.message); });
+    }
+
+    function closeAdminCancelModal() {
+      document.getElementById('adminCancelModal').style.display = 'none';
+      document.getElementById('adminCancelBookingId').value = '';
+    }
+
+    // ========== DEPOSIT ==========
+    let currentBookingId = null;
+
+    function updateDeposit(bookingId) {
+      currentBookingId = bookingId;
+      document.querySelectorAll('input[name="depositChoice"]').forEach(r => r.checked = false);
+      document.getElementById('depositModal').style.display = 'flex';
+    }
+
+    function confirmDeposit() {
+      const choice = document.querySelector('input[name="depositChoice"]:checked');
+      if (!choice) { showToast("⚠️ Please select an option.", false); return; }
+
+      db.collection('bookings').doc(currentBookingId).update({ deposit: choice.value })
+        .then(() => { closeDepositModal(); showToast(`✅ Payment status: ${choice.value}`); })
+        .catch(error => showToast("❌ Failed to update payment.", false));
+    }
+
+    function closeDepositModal() {
+      document.getElementById('depositModal').style.display = 'none';
+      currentBookingId = null;
+    }
+
+    // ========== STATUS ==========
+    let currentStatusBookingId = null;
+
+    function updateStatus(bookingId) {
+      currentStatusBookingId = bookingId;
+      document.querySelectorAll('input[name="statusChoice"]').forEach(r => r.checked = false);
+      document.getElementById('statusModal').style.display = 'flex';
+    }
+
+    function confirmStatus() {
+      const choice = document.querySelector('input[name="statusChoice"]:checked');
+      if (!choice) { alert("Please select an option."); return; }
+
+      db.collection('bookings').doc(currentStatusBookingId).update({ status: choice.value })
+        .then(() => { closeStatusModal(); loadReservations(); })
+        .catch(error => alert("Failed to update status."));
+    }
+
+    function closeStatusModal() {
+      document.getElementById('statusModal').style.display = 'none';
+      currentStatusBookingId = null;
+    }
+
+    // ========== UNAVAILABLE DAYS ==========
+    async function addUnavailableDate() {
+      const date = document.getElementById('unavailableDateInput').value;
+      const allDay = document.getElementById('allDayCheckbox').checked;
+      const startTime = document.getElementById('startTimeInput').value;
+      const endTime = document.getElementById('endTimeInput').value;
+
+      if (!date) { alert("Please select a date."); return; }
+      if (!allDay && (!startTime || !endTime)) { alert("Please provide both start and end time."); return; }
+
+      const [yyyy, mm, dd] = date.split("-");
+      const finalDate = `${yyyy}-${mm}-${dd}`;
+
+      try {
+        const snapshot = await db.collection("bookings").where("date", "==", finalDate).get();
+        const conflicts = [];
+
+        if (!snapshot.empty) {
+          snapshot.forEach(doc => {
+            const booking = doc.data();
+            const bookingTime = booking.time || null;
+
+            if (allDay) {
+              conflicts.push({ id: doc.id, ...booking });
+            } else if (bookingTime) {
+              const bookingMinutes = convertTimeToMinutes(bookingTime);
+              const startMinutes = convertTimeToMinutes(startTime);
+              const endMinutes = convertTimeToMinutes(endTime);
+              if (bookingMinutes >= startMinutes && bookingMinutes <= endMinutes) conflicts.push({ id: doc.id, ...booking });
+            }
+          });
+        }
+
+        if (conflicts.length > 0) { showConflictModal(conflicts); return; }
+
+        await db.collection("unavailableDays").add({
+          date: finalDate, allDay,
+          startTime: allDay ? null : startTime,
+          endTime: allDay ? null : endTime,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        document.getElementById('unavailableDateInput').value = '';
+        document.getElementById('startTimeInput').value = '';
+        document.getElementById('endTimeInput').value = '';
+        document.getElementById('allDayCheckbox').checked = true;
+        document.getElementById('timeInputs').style.display = 'none';
+
+        showToast('✅ Unavailable day added.');
+      } catch (error) {
+        console.error(error);
+        alert("Failed to add unavailable day.");
+      }
+    }
+
+    function loadUnavailableDates() {
+      const list = document.getElementById('unavailableDatesList');
+      db.collection('unavailableDays').orderBy('date').onSnapshot(snapshot => {
+        list.innerHTML = '';
+        snapshot.forEach(doc => {
+          const d = doc.data();
+          let formattedDate = d.date;
+          if (d.date && d.date.includes("-")) {
+            const [yyyy, mm, dd] = d.date.split("-");
+            formattedDate = new Date(yyyy, mm - 1, dd).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+          }
+          let text = `${formattedDate} — ${d.allDay ? 'All Day' : `${d.startTime} to ${d.endTime}`}`;
+          list.innerHTML += `<li style="margin-bottom:8px;">${text} <button onclick="removeUnavailableDate('${doc.id}')" style="background:#e53935; color:white; border:none; padding:3px 8px; border-radius:4px; cursor:pointer; font-size:12px; margin-bottom:0;">Remove</button></li>`;
+        });
+      });
+    }
+
+    function removeUnavailableDate(id) { db.collection('unavailableDays').doc(id).delete(); }
+
+    // ========== CONFLICT MODAL ==========
+    function showConflictModal(conflicts) {
+      const conflictList = document.getElementById('conflictList');
+      conflictList.innerHTML = '';
+      conflicts.forEach(booking => {
+        conflictList.innerHTML += `
+          <div style="padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px; background:#fafafa;">
+            <p style="margin:4px 0;font-size:14px;"><strong>Name:</strong> ${booking.name || "N/A"}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Phone:</strong> ${booking.phone || "N/A"}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Service:</strong> ${booking.service || "N/A"}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Date:</strong> ${booking.date}</p>
+            <p style="margin:4px 0;font-size:14px;"><strong>Time:</strong> ${booking.time || "N/A"}</p>
+            <button onclick="goToReservationsAndHighlight('${booking.id}')" style="margin-top:8px; background:var(--accent); color:var(--primary); border:none; padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:bold; margin-bottom:0;">Go to Reservations</button>
+          </div>
+        `;
+      });
+      document.getElementById('conflictModal').style.display = 'flex';
+    }
+
+    function goToReservationsAndHighlight(bookingId) {
+      closeConflictModal();
+      showSection('reservationsPage');
+      setTimeout(() => {
+        const targetCard = document.querySelector(`[data-id="${bookingId}"]`);
+        if (targetCard) {
+          document.querySelectorAll(".highlighted").forEach(el => el.classList.remove("highlighted"));
+          targetCard.classList.add("highlighted");
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => targetCard.classList.remove("highlighted"), 6000);
+        }
+      }, 500);
+    }
+
+    function closeConflictModal() {
+      document.getElementById('conflictModal').style.display = 'none';
+    }
+
+    // ========== TOAST ==========
+    function showToast(message, success = true) {
+      const toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.style.backgroundColor = success ? "#4CAF50" : "#e53935";
+      toast.style.visibility = "visible";
+      toast.style.opacity = "1";
+      toast.style.bottom = "50px";
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.bottom = "30px";
+        setTimeout(() => { toast.style.visibility = "hidden"; }, 500);
+      }, 3000);
+    }
+
+    // ========== ADMIN UID GUARD ==========
+    const ADMIN_UID = "EDRMIZM2LGhAHRxylh0rMMDEBFy2";
+
+    // ========== AUTH GUARD WITH OVERLAY ==========
+    firebase.auth().onAuthStateChanged(user => {
+      const overlay = document.getElementById('accessOverlay');
+      const status  = document.getElementById('accessStatus');
+      const content = document.getElementById('dashboardContent');
+
+      if (!user) {
+        status.textContent = 'ACCESS DENIED — REDIRECTING...';
+        status.style.color = '#e53935';
+        setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+        return;
+      }
+
+      if (user.uid !== ADMIN_UID) {
+        status.textContent = 'UNAUTHORISED — SIGNING OUT...';
+        status.style.color = '#e53935';
+        firebase.auth().signOut().then(() => {
+          setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+        });
+        return;
+      }
+
+      // Verified admin — reveal dashboard
+      status.textContent = 'ACCESS GRANTED';
+      status.style.color = '#4CAF50';
+      setTimeout(() => {
+        overlay.style.transition = 'opacity 0.4s';
+        overlay.style.opacity = '0';
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          content.style.display = 'block';
+        }, 400);
+      }, 600);
+
+      loadGallery();
+      showSection('reservationsPage');
+      loadReservations();
+      loadUnavailableDates();
+    });
+  </script>
+  <!-- Admin Cancel Booking Modal -->
+  <div id="adminCancelModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.55); justify-content:center; align-items:center; z-index:2000;">
+    <div style="background:#fff; padding:28px 24px; border-radius:14px; max-width:320px; width:90%; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,0.25); border-top:4px solid #e53935;">
+      <input type="hidden" id="adminCancelBookingId"/>
+      <div style="font-size:40px; margin-bottom:10px;">⚠️</div>
+      <h3 style="margin:0 0 8px; font-family:'Bebas Neue',cursive; letter-spacing:2px; color:#1a1a1a; font-size:22px;">CANCEL BOOKING?</h3>
+      <p style="font-size:14px; color:#666; margin:0 0 22px; font-family:'Barlow',sans-serif; line-height:1.5;">This will mark the booking as <strong style="color:#e53935;">Cancelled</strong>. The client will still appear in the list with a cancelled status.</p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button onclick="closeAdminCancelModal()" style="flex:1; background:#eee; color:#333; border:none; padding:11px 16px; border-radius:6px; cursor:pointer; font-family:'Barlow',sans-serif; font-weight:700; margin-bottom:0; font-size:14px;">Keep</button>
+        <button onclick="confirmAdminCancel()" style="flex:1; background:#e53935; color:white; border:none; padding:11px 16px; border-radius:6px; cursor:pointer; font-family:'Barlow',sans-serif; font-weight:700; margin-bottom:0; font-size:14px;">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end #dashboardContent -->
 </body>
 </html>
