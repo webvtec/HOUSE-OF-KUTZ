@@ -452,6 +452,18 @@
       50%{opacity:1;transform:scale(1.2);}
     }
     #dashboardContent{display:none;}
+    .price-hint{font-size:13px;color:#666;text-align:center;margin:0 0 14px;line-height:1.6}
+    .price-group-title{background:var(--accent);color:var(--cream);font-family:'Bebas Neue',cursive;letter-spacing:2px;font-size:16px;padding:8px 12px;border-radius:6px;margin:18px 0 6px}
+    .price-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 4px;border-bottom:1px solid #eee}
+    .price-row.price-off{opacity:.45}
+    .price-row .pname{flex:1 1 160px;font-size:14px;font-weight:600;color:#1a1a1a}
+    .price-row .pfields{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+    .pf{display:flex;flex-direction:column;font-size:10px;font-weight:700;letter-spacing:.5px;color:#888;text-transform:uppercase;gap:3px}
+    .pf input[type=number]{width:84px;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Barlow',sans-serif;box-sizing:border-box}
+    .pf input[type=number]:focus{outline:none;border-color:var(--accent)}
+    .pf input[type=checkbox]{width:20px;height:20px;margin:6px 0 0}
+    .price-savebar{position:sticky;bottom:0;background:#fff;padding:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #eee;margin-top:16px}
+    .price-savebar button{margin-bottom:8px}
   </style>
 
   <div id="dashboardContent">
@@ -461,6 +473,7 @@
     <button onclick="showSection('gallerySection')">✂ GALLERY</button>
     <button onclick="showSection('reservationsPage')">📋 RESERVATIONS</button>
     <button onclick="showSection('unavailableDaysSection')">🚫 UNAVAILABLE DAYS</button>
+    <button onclick="showSection('pricesSection')">💲 PRICES</button>
   </div>
 
   <!-- Gallery Management -->
@@ -509,6 +522,18 @@
     <div class="clear-container">
       <input id="clearInput" placeholder='Type "CONFIRM" to clear past reservations' type="text"/>
       <button onclick="clearReservations()">Clear Past Reservations</button>
+    </div>
+  </div>
+
+  <!-- Prices -->
+  <div class="admin-container content-section" id="pricesSection">
+    <h2>💲 PRICES</h2>
+    <p class="price-hint">Edit any price, then tap <b>SAVE PRICES</b>. The booking form, totals and the public price list update instantly.<br>"+" shows a price as "from" (e.g. $2,000+). Untick <b>Show</b> to hide a service.</p>
+    <div id="pricesEditor"><p style="text-align:center;color:#888;">Loading prices…</p></div>
+    <div class="price-savebar">
+      <button id="savePricesBtn" onclick="savePrices()">💾 SAVE PRICES</button>
+      <button onclick="restoreDefaultPrices()" style="background:#555;color:#fff;">RESTORE DEFAULTS</button>
+      <span id="pricesDirty" style="display:none;color:#e53935;font-size:13px;font-weight:700;align-self:center;margin-bottom:8px;">● Unsaved changes</span>
     </div>
   </div>
 
@@ -1246,6 +1271,211 @@
       }, 3000);
     }
 
+    // ========== PRICES (Firestore: settings/pricing) ==========
+    // Default prices — written to Firebase automatically the first time the admin opens the dashboard.
+    const KZ_DEFAULT_PRICING = {
+  version: 1,
+  services: [
+    {"id":"Platinum Package","group":"package","name":"Platinum","price":2000,"plus":false,"duration":30,"active":true,"icon":"💎","included":["Trim n Shave","Hot Towel","Beard Oil","Eyebrow","Hair Products"],"addons":["Colour Beard Only","Colour Hair Only"]},
+    {"id":"Gold Package","group":"package","name":"Gold","price":1800,"plus":false,"duration":30,"active":true,"icon":"🥇","included":["Trim n Shave","Beard Oil","Hair Products"],"addons":[]},
+    {"id":"Silver Package","group":"package","name":"Silver","price":1500,"plus":false,"duration":30,"active":true,"icon":"🥈","included":["Trim n Shave","Beard Oil"],"addons":[]},
+    {"id":"Adult Trim n Shave","group":"adult","name":"Trim n Shave","price":1800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim","group":"adult","name":"Trim","price":1500,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Shave Only","group":"adult","name":"Shave Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Line Up Only","group":"adult","name":"Line Up Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Line Up and Shave","group":"adult","name":"Line Up and Shave","price":1200,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim Shave Hot Towel Beard Oil","group":"adult","name":"Trim & Shave + Hot Towel & Beard Oil","price":2000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim Shave Spray Tint Hot Towel","group":"adult","name":"Trim & Shave + Spray Tint Hair Line & Hot Towel","price":2500,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Ladies Kut","group":"adult","name":"Ladies Kut","price":1500,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Scissors Kut","group":"adult","name":"Scissors Kut","price":2500,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Ladies Scissors Kut","group":"adult","name":"Ladies Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Color Beard Only","group":"adult","name":"Color Beard Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Trim n Shave","group":"teen","name":"Trim n Shave","price":1200,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Trim","group":"teen","name":"Trim","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Shave Only","group":"teen","name":"Shave Only","price":700,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Line Up Only","group":"teen","name":"Line Up Only","price":700,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Line Up and Shave","group":"teen","name":"Line Up and Shave","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Ladies Kut","group":"teen","name":"Ladies Kut","price":1200,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Scissors Kut","group":"teen","name":"Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Ladies Scissors Kut","group":"teen","name":"Ladies Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Color Beard Only","group":"teen","name":"Color Beard Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Kids Boyz Kut","group":"kids","name":"Boyz Kut","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Designs"]},
+    {"id":"Kids Scissors Kut","group":"kids","name":"Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Designs"]}
+  ],
+  addons: [
+    {"name":"Eyebrow","price":500},
+    {"name":"Eyebrow Tinting","price":1200},
+    {"name":"Hot Towel","price":500},
+    {"name":"Beard Oil","price":500},
+    {"name":"Spray Tint Hair Line","price":500},
+    {"name":"Designs","price":800},
+    {"name":"Color Hair Only","price":800},
+    {"name":"Color Beard Only","price":800},
+    {"name":"Color Hair and Beard","price":1500},
+    {"name":"Colour Beard Only","price":800,"sameAs":"Color Beard Only"},
+    {"name":"Colour Hair Only","price":800,"sameAs":"Color Hair Only"},
+    {"name":"Custom Design","price":200},
+    {"name":"Line Up","price":500}
+  ],
+  priceList: {
+    adult: [
+      {"t":"s","k":"Adult Trim n Shave"},
+      {"t":"s","k":"Adult Trim"},
+      {"t":"s","k":"Adult Shave Only"},
+      {"t":"s","k":"Adult Scissors Kut"},
+      {"t":"s","k":"Adult Line Up Only"},
+      {"t":"s","k":"Adult Line Up and Shave"},
+      {"t":"a","k":"Hot Towel","l":"Hot Towel Only"},
+      {"t":"s","k":"Adult Trim Shave Hot Towel Beard Oil","l":"Trim & Shave + Hot Towel & Beard Oil"},
+      {"t":"s","k":"Adult Trim Shave Spray Tint Hot Towel","l":"Trim & Shave + Spray Tint Hair Line & Hot Towel"},
+      {"t":"a","k":"Eyebrow Tinting"},
+      {"t":"a","k":"Eyebrow"},
+      {"t":"s","k":"Adult Ladies Kut"},
+      {"t":"s","k":"Adult Ladies Scissors Kut"},
+      {"t":"a","k":"Designs","plus":true},
+      {"t":"a","k":"Spray Tint Hair Line"},
+      {"t":"a","k":"Color Hair Only"},
+      {"t":"s","k":"Adult Color Beard Only","l":"Color Beard Only"},
+      {"t":"a","k":"Color Hair and Beard"}
+    ],
+    teen: [
+      {"t":"s","k":"Teen Trim n Shave"},
+      {"t":"s","k":"Teen Trim"},
+      {"t":"s","k":"Teen Shave Only"},
+      {"t":"s","k":"Teen Scissors Kut"},
+      {"t":"s","k":"Teen Line Up Only"},
+      {"t":"s","k":"Teen Line Up and Shave"},
+      {"t":"a","k":"Hot Towel","l":"Hot Towel Only"},
+      {"t":"a","k":"Eyebrow"},
+      {"t":"a","k":"Eyebrow Tinting"},
+      {"t":"a","k":"Designs","plus":true},
+      {"t":"a","k":"Spray Tint Hair Line"},
+      {"t":"s","k":"Teen Ladies Kut"},
+      {"t":"s","k":"Teen Ladies Scissors Kut"},
+      {"t":"a","k":"Color Hair Only"},
+      {"t":"s","k":"Teen Color Beard Only","l":"Color Beard Only"},
+      {"t":"a","k":"Color Hair and Beard"}
+    ],
+    kids: [
+      {"t":"s","k":"Kids Boyz Kut"},
+      {"t":"s","k":"Kids Scissors Kut"},
+      {"t":"a","k":"Designs","plus":true}
+    ]
+  }
+};
+
+    const KZ_GROUP_TITLES = { package:'💎 PACKAGES', adult:'👨 ADULTS', teen:'🧑 TEENS', kids:'🧒 KIDS' };
+    const pricingRef = () => db.collection('settings').doc('pricing');
+    const kzClone = o => JSON.parse(JSON.stringify(o));
+    const kzEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    let pricingDraft = null, pricingDirty = false, pricingSeeding = false;
+
+    function loadPricing() {
+      const box = document.getElementById('pricesEditor');
+      pricingRef().onSnapshot(snap => {
+        if (!snap.exists) {
+          if (pricingSeeding) return;
+          pricingSeeding = true;
+          pricingRef().set({ ...kzClone(KZ_DEFAULT_PRICING), updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+            .then(() => showToast('✅ Prices created in Firebase'))
+            .catch(err => {
+              pricingSeeding = false;
+              box.innerHTML = `<p style="color:#e53935;font-size:14px;">Couldn't create the prices document: ${kzEsc(err.message)}<br>Check your Firestore rules allow the admin to write <b>settings/pricing</b>.</p>`;
+            });
+          return;
+        }
+        if (pricingDirty) return; // don't overwrite unsaved edits
+        const d = snap.data();
+        pricingDraft = { services: d.services, addons: d.addons, priceList: d.priceList || kzClone(KZ_DEFAULT_PRICING.priceList) };
+        renderPricesEditor();
+      }, err => {
+        box.innerHTML = `<p style="color:#e53935;font-size:14px;">Couldn't load prices: ${kzEsc(err.message)}</p>`;
+      });
+    }
+
+    function renderPricesEditor() {
+      const d = pricingDraft;
+      if (!d) return;
+      let html = '';
+      ['package', 'adult', 'teen', 'kids'].forEach(g => {
+        const rows = d.services.map((s, i) => ({ s, i })).filter(x => x.s.group === g);
+        if (!rows.length) return;
+        html += `<div class="price-group-title">${KZ_GROUP_TITLES[g]}</div>`;
+        rows.forEach(({ s, i }) => {
+          html += `<div class="price-row${s.active === false ? ' price-off' : ''}">
+            <div class="pname">${kzEsc((s.icon ? s.icon + ' ' : '') + s.name)}</div>
+            <div class="pfields">
+              <label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" value="${s.price}" oninput="editSvc(${i},'price',this.value)"></label>
+              <label class="pf">Mins<input type="number" inputmode="numeric" min="5" step="5" value="${s.duration || 30}" oninput="editSvc(${i},'duration',this.value)"></label>
+              <label class="pf">"+" (from)<input type="checkbox" ${s.plus ? 'checked' : ''} onchange="editSvc(${i},'plus',this.checked)"></label>
+              <label class="pf">Show<input type="checkbox" ${s.active !== false ? 'checked' : ''} onchange="editSvc(${i},'active',this.checked); this.closest('.price-row').classList.toggle('price-off', !this.checked)"></label>
+            </div>
+          </div>`;
+        });
+      });
+      html += `<div class="price-group-title">➕ ADD-ONS</div>`;
+      d.addons.forEach((a, i) => {
+        html += `<div class="price-row">
+          <div class="pname">${kzEsc(a.name)}</div>
+          <div class="pfields">${a.sameAs
+            ? `<span style="font-size:12px;color:#888;">same price as “${kzEsc(a.sameAs)}”</span>`
+            : `<label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" value="${a.price}" oninput="editAddon(${i},this.value)"></label>`}</div>
+        </div>`;
+      });
+      document.getElementById('pricesEditor').innerHTML = html;
+    }
+
+    function markPricingDirty() {
+      pricingDirty = true;
+      document.getElementById('pricesDirty').style.display = 'inline';
+    }
+    function editSvc(i, key, val) {
+      const s = pricingDraft.services[i];
+      if (key === 'price' || key === 'duration') s[key] = val === '' ? NaN : Number(val);
+      else s[key] = val;
+      markPricingDirty();
+    }
+    function editAddon(i, val) {
+      pricingDraft.addons[i].price = val === '' ? NaN : Number(val);
+      markPricingDirty();
+    }
+
+    async function savePrices() {
+      const d = pricingDraft;
+      if (!d) return;
+      const bad = [];
+      d.services.forEach(s => {
+        if (!Number.isFinite(s.price) || s.price < 0) bad.push(s.name + ' price');
+        if (!Number.isFinite(s.duration) || s.duration < 5) bad.push(s.name + ' minutes');
+      });
+      d.addons.forEach(a => { if (!a.sameAs && (!Number.isFinite(a.price) || a.price < 0)) bad.push(a.name); });
+      if (bad.length) { showToast('⚠️ Check: ' + bad.slice(0, 3).join(', '), false); return; }
+      d.services.forEach(s => { s.price = Math.round(s.price); s.duration = Math.round(s.duration); });
+      d.addons.forEach(a => { if (!a.sameAs) a.price = Math.round(a.price); });
+      const btn = document.getElementById('savePricesBtn');
+      btn.disabled = true;
+      try {
+        await pricingRef().set({
+          version: 1, services: d.services, addons: d.addons, priceList: d.priceList,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        pricingDirty = false;
+        document.getElementById('pricesDirty').style.display = 'none';
+        showToast('✅ Prices saved — live on the site now');
+      } catch (err) {
+        showToast('❌ Save failed: ' + err.message, false);
+      }
+      btn.disabled = false;
+    }
+
+    function restoreDefaultPrices() {
+      if (!confirm('Load the original default prices into the editor? Nothing changes on the site until you tap SAVE.')) return;
+      pricingDraft = kzClone(KZ_DEFAULT_PRICING);
+      renderPricesEditor();
+      markPricingDirty();
+      showToast('Defaults loaded — tap SAVE to apply');
+    }
+
     // ========== ADMIN UID GUARD ==========
     const ADMIN_UID = "EDRMIZM2LGhAHRxylh0rMMDEBFy2";
 
@@ -1287,6 +1517,7 @@
       showSection('reservationsPage');
       loadReservations();
       loadUnavailableDates();
+      loadPricing();
     });
   </script>
   <!-- Admin Cancel Booking Modal -->

@@ -739,10 +739,7 @@
     <div id="packageServiceWrap" style="display:none;">
       <label for="packageService">Choose Package:</label>
       <select id="packageService" onchange="onServiceChange();">
-        <option value="NONE">— Select a package —</option>
-        <option value="Platinum Package">💎 Platinum — $2,000</option>
-        <option value="Gold Package">🥇 Gold — $1,700</option>
-        <option value="Silver Package">🥈 Silver — $1,500</option>
+        <option value="NONE">— loading —</option>
       </select>
     </div>
 
@@ -750,18 +747,7 @@
     <div id="adultServiceWrap" style="display:none;">
       <label for="adultService">Adult Service:</label>
       <select id="adultService" onchange="onServiceChange();">
-        <option value="NONE">— Select a service —</option>
-        <option value="Adult Trim n Shave">Trim n Shave — $1,500</option>
-        <option value="Adult Trim">Trim — $1,200</option>
-        <option value="Adult Shave Only">Shave Only — $800</option>
-        <option value="Adult Line Up Only">Line Up Only — $800</option>
-        <option value="Adult Line Up and Shave">Line Up and Shave — $1,000</option>
-        <option value="Adult Trim Shave Hot Towel Beard Oil">Trim &amp; Shave + Hot Towel &amp; Beard Oil — $2,000</option>
-        <option value="Adult Trim Shave Spray Tint Hot Towel">Trim &amp; Shave + Spray Tint Hair Line &amp; Hot Towel — $2,500</option>
-        <option value="Adult Ladies Kut">Ladies Kut — $1,200+</option>
-        <option value="Adult Scissors Kut">Scissors Kut — $2,000+</option>
-        <option value="Adult Ladies Scissors Kut">Ladies Scissors Kut — $2,000+</option>
-        <option value="Adult Color Beard Only">Color Beard Only — $800</option>
+        <option value="NONE">— loading —</option>
       </select>
     </div>
 
@@ -769,16 +755,7 @@
     <div id="teenServiceWrap" style="display:none;">
       <label for="teenService">Teen Service:</label>
       <select id="teenService" onchange="onServiceChange();">
-        <option value="NONE">— Select a service —</option>
-        <option value="Teen Trim n Shave">Trim n Shave — $1,200</option>
-        <option value="Teen Trim">Trim — $1,000</option>
-        <option value="Teen Shave Only">Shave Only — $700</option>
-        <option value="Teen Line Up Only">Line Up Only — $700</option>
-        <option value="Teen Line Up and Shave">Line Up and Shave — $1,000</option>
-        <option value="Teen Ladies Kut">Ladies Kut — $1,200+</option>
-        <option value="Teen Scissors Kut">Scissors Kut — $2,000+</option>
-        <option value="Teen Ladies Scissors Kut">Ladies Scissors Kut — $2,000+</option>
-        <option value="Teen Color Beard Only">Color Beard Only — $800</option>
+        <option value="NONE">— loading —</option>
       </select>
     </div>
 
@@ -786,9 +763,7 @@
     <div id="kidsServiceWrap" style="display:none;">
       <label for="kidsService">Kids Service:</label>
       <select id="kidsService" onchange="onServiceChange();">
-        <option value="NONE">— Select a service —</option>
-        <option value="Kids Boyz Kut">Boyz Kut — $1,000</option>
-        <option value="Kids Scissors Kut">Scissors Kut — $2,000+</option>
+        <option value="NONE">— loading —</option>
       </select>
     </div>
 
@@ -844,118 +819,8 @@
 
   <div style="max-width:420px; margin:0 auto; padding:0 16px 80px;">
 
-    <!-- ========== PLATINUM PACKAGE ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:2px solid #d4a24c; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
-      <div style="background:linear-gradient(135deg, #4a4a4a 0%, #1a1a1a 100%); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:18px; color:#e5e4e2;">💎 PLATINUM</span>
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:1px; font-size:18px; color:#d4a24c;">$2,000</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="margin-bottom:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#d4a24c;">Package Includes</div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim n Shave</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Hot Towel</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Beard Oil</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Eyebrow</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Hair Products</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="margin-top:10px; margin-bottom:4px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent);">Optional Extras</div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Colour Beard Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Colour Hair Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-      </div>
-    </div>
-
-    <!-- ========== GOLD PACKAGE ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:2px solid #d4a24c; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
-      <div style="background:linear-gradient(135deg, #d4a24c 0%, #8a6d2b 100%); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:18px; color:#1a1a1a;">🥇 GOLD</span>
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:1px; font-size:18px; color:#1a1a1a;">$1,700</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="margin-bottom:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#8a6d2b;">Package Includes</div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim n Shave</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Beard Oil</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Hair Products</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-      </div>
-    </div>
-
-    <!-- ========== SILVER PACKAGE ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:20px; border:2px solid #c0c0c0; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-      <div style="background:linear-gradient(135deg, #c0c0c0 0%, #7a7a7a 100%); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:18px; color:#1a1a1a;">🥈 SILVER</span>
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:1px; font-size:18px; color:#1a1a1a;">$1,500</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="margin-bottom:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#555;">Package Includes</div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim n Shave</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Beard Oil</span><span style="font-size:14px; color:#4caf50; font-weight:700; white-space:nowrap; margin-left:12px;">✓ INCLUDED</span></div>
-      </div>
-    </div>
-
-    <!-- Separator -->
-    <div style="text-align:center; margin:24px 0 16px; color:#fff; font-family:'Bebas Neue',cursive; letter-spacing:3px; font-size:18px; text-shadow:0 2px 6px rgba(0,0,0,0.8);">— INDIVIDUAL SERVICES —</div>
-
-    <!-- ========== ADULTS ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(193,39,45,0.35); box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-      <div style="background:var(--accent); padding:10px 16px;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:15px; color:#f5ead3;">👨 ADULTS</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim n Shave</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Shave Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Scissors Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000+</span></div>
-       <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Line Up Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Line Up and Shave</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,000</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Hot Towel Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim &amp; Shave + Hot Towel &amp; Beard Oil</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim &amp; Shave + Spray Tint Hair Line &amp; Hot Towel</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Eyebrow Tinting</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Eyebrow</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Ladies Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Ladies Scissors Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Designs</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Spray Tint Hair Line</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Color Hair Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Color Beard Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Color Hair and Beard</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,500</span></div>
-      </div>
-    </div>
-
-    <!-- ========== TEENS ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(193,39,45,0.35); box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-      <div style="background:var(--accent); padding:10px 16px;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:15px; color:#f5ead3;">🧑 TEENS</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim n Shave</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Trim</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,000</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Shave Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$700</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Scissors Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000+</span></div>
-       <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Line Up Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$700</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Line Up and Shave</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,000</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Hot Towel Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Eyebrow</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Eyebrow Tinting</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Designs</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Spray Tint Hair Line</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$500</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Ladies Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,200+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Ladies Scissors Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000+</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Color Hair Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Color Beard Only</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Color Hair and Beard</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,500</span></div>
-      </div>
-    </div>
-
-    <!-- ========== KIDS ========== -->
-    <div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(193,39,45,0.35); box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-      <div style="background:var(--accent); padding:10px 16px;">
-        <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:15px; color:#f5ead3;">🧒 KIDS</span>
-      </div>
-      <div style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Boyz Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$1,000</span></div>
-        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(0,0,0,0.07);"><span style="font-size:14px; color:#1a1a1a;">Scissors Kut</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$2,000+</span></div>
-       <div style="display:flex; justify-content:space-between; padding:8px 0;"><span style="font-size:14px; color:#1a1a1a;">Designs</span><span style="font-size:14px; color:var(--accent); font-weight:700; white-space:nowrap; margin-left:12px;">$800+</span></div>
-      </div>
-    </div>
+    <!-- Packages + individual prices are drawn from Firebase (settings/pricing) by renderPriceList() -->
+    <div id="priceListContainer"></div>
 
     <!-- BOOK NOW button -->
     <div style="text-align:center; margin:20px 0 40px;">
@@ -1226,35 +1091,261 @@ const firebaseConfig = {
   // Walk-in-only days (no online booking). Empty = online booking available every open day.
   const walkInDays = [];
 
-  // ========== SERVICE DURATIONS (all 30 mins) ==========
-  const serviceDurations = {
-    // Packages
-    "Platinum Package": 30,
-    "Gold Package": 30,
-    "Silver Package": 30,
-    // Adults
-    "Adult Trim n Shave": 30,
-    "Adult Trim": 30,
-    "Adult Shave Only": 30,
-    "Adult Line Up Only": 30,
-    "Adult Line Up and Shave": 30,
-    "Adult Trim Shave Hot Towel Beard Oil": 30,
-    "Adult Trim Shave Spray Tint Hot Towel": 30,
-    "Adult Ladies Kut": 30,
-    "Adult Ladies Scissors Kut": 30,
-    "Adult Color Beard Only": 30,
-    // Teens
-    "Teen Trim n Shave": 30,
-    "Teen Trim": 30,
-    "Teen Shave Only": 30,
-    "Teen Line Up Only": 30,
-    "Teen Line Up and Shave": 30,
-    "Teen Ladies Kut": 30,
-    "Teen Ladies Scissors Kut": 30,
-    "Teen Color Beard Only": 30,
-    // Kids
-    "Kids Boyz Kut": 30
+  // ========== PRICING (loaded live from Firestore: settings/pricing) ==========
+  // DEFAULT_PRICING is only a safety net (used until Firebase answers, or if it can't be reached).
+  // Real prices are edited in the admin dashboard → PRICES tab.
+  const DEFAULT_PRICING = {
+  version: 1,
+  services: [
+    {"id":"Platinum Package","group":"package","name":"Platinum","price":2000,"plus":false,"duration":30,"active":true,"icon":"💎","included":["Trim n Shave","Hot Towel","Beard Oil","Eyebrow","Hair Products"],"addons":["Colour Beard Only","Colour Hair Only"]},
+    {"id":"Gold Package","group":"package","name":"Gold","price":1800,"plus":false,"duration":30,"active":true,"icon":"🥇","included":["Trim n Shave","Beard Oil","Hair Products"],"addons":[]},
+    {"id":"Silver Package","group":"package","name":"Silver","price":1500,"plus":false,"duration":30,"active":true,"icon":"🥈","included":["Trim n Shave","Beard Oil"],"addons":[]},
+    {"id":"Adult Trim n Shave","group":"adult","name":"Trim n Shave","price":1800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim","group":"adult","name":"Trim","price":1500,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Shave Only","group":"adult","name":"Shave Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Line Up Only","group":"adult","name":"Line Up Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Line Up and Shave","group":"adult","name":"Line Up and Shave","price":1200,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim Shave Hot Towel Beard Oil","group":"adult","name":"Trim & Shave + Hot Towel & Beard Oil","price":2000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Trim Shave Spray Tint Hot Towel","group":"adult","name":"Trim & Shave + Spray Tint Hair Line & Hot Towel","price":2500,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Ladies Kut","group":"adult","name":"Ladies Kut","price":1500,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Scissors Kut","group":"adult","name":"Scissors Kut","price":2500,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Ladies Scissors Kut","group":"adult","name":"Ladies Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Beard Only","Color Hair and Beard"]},
+    {"id":"Adult Color Beard Only","group":"adult","name":"Color Beard Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Trim n Shave","group":"teen","name":"Trim n Shave","price":1200,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Trim","group":"teen","name":"Trim","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Shave Only","group":"teen","name":"Shave Only","price":700,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Line Up Only","group":"teen","name":"Line Up Only","price":700,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Line Up and Shave","group":"teen","name":"Line Up and Shave","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Ladies Kut","group":"teen","name":"Ladies Kut","price":1200,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Scissors Kut","group":"teen","name":"Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Ladies Scissors Kut","group":"teen","name":"Ladies Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Teen Color Beard Only","group":"teen","name":"Color Beard Only","price":800,"plus":false,"duration":30,"active":true,"included":[],"addons":["Hot Towel","Beard Oil","Eyebrow","Eyebrow Tinting","Spray Tint Hair Line","Designs","Color Hair Only","Color Hair and Beard"]},
+    {"id":"Kids Boyz Kut","group":"kids","name":"Boyz Kut","price":1000,"plus":false,"duration":30,"active":true,"included":[],"addons":["Designs"]},
+    {"id":"Kids Scissors Kut","group":"kids","name":"Scissors Kut","price":2000,"plus":true,"duration":30,"active":true,"included":[],"addons":["Designs"]}
+  ],
+  addons: [
+    {"name":"Eyebrow","price":500},
+    {"name":"Eyebrow Tinting","price":1200},
+    {"name":"Hot Towel","price":500},
+    {"name":"Beard Oil","price":500},
+    {"name":"Spray Tint Hair Line","price":500},
+    {"name":"Designs","price":800},
+    {"name":"Color Hair Only","price":800},
+    {"name":"Color Beard Only","price":800},
+    {"name":"Color Hair and Beard","price":1500},
+    {"name":"Colour Beard Only","price":800,"sameAs":"Color Beard Only"},
+    {"name":"Colour Hair Only","price":800,"sameAs":"Color Hair Only"},
+    {"name":"Custom Design","price":200},
+    {"name":"Line Up","price":500}
+  ],
+  priceList: {
+    adult: [
+      {"t":"s","k":"Adult Trim n Shave"},
+      {"t":"s","k":"Adult Trim"},
+      {"t":"s","k":"Adult Shave Only"},
+      {"t":"s","k":"Adult Scissors Kut"},
+      {"t":"s","k":"Adult Line Up Only"},
+      {"t":"s","k":"Adult Line Up and Shave"},
+      {"t":"a","k":"Hot Towel","l":"Hot Towel Only"},
+      {"t":"s","k":"Adult Trim Shave Hot Towel Beard Oil","l":"Trim & Shave + Hot Towel & Beard Oil"},
+      {"t":"s","k":"Adult Trim Shave Spray Tint Hot Towel","l":"Trim & Shave + Spray Tint Hair Line & Hot Towel"},
+      {"t":"a","k":"Eyebrow Tinting"},
+      {"t":"a","k":"Eyebrow"},
+      {"t":"s","k":"Adult Ladies Kut"},
+      {"t":"s","k":"Adult Ladies Scissors Kut"},
+      {"t":"a","k":"Designs","plus":true},
+      {"t":"a","k":"Spray Tint Hair Line"},
+      {"t":"a","k":"Color Hair Only"},
+      {"t":"s","k":"Adult Color Beard Only","l":"Color Beard Only"},
+      {"t":"a","k":"Color Hair and Beard"}
+    ],
+    teen: [
+      {"t":"s","k":"Teen Trim n Shave"},
+      {"t":"s","k":"Teen Trim"},
+      {"t":"s","k":"Teen Shave Only"},
+      {"t":"s","k":"Teen Scissors Kut"},
+      {"t":"s","k":"Teen Line Up Only"},
+      {"t":"s","k":"Teen Line Up and Shave"},
+      {"t":"a","k":"Hot Towel","l":"Hot Towel Only"},
+      {"t":"a","k":"Eyebrow"},
+      {"t":"a","k":"Eyebrow Tinting"},
+      {"t":"a","k":"Designs","plus":true},
+      {"t":"a","k":"Spray Tint Hair Line"},
+      {"t":"s","k":"Teen Ladies Kut"},
+      {"t":"s","k":"Teen Ladies Scissors Kut"},
+      {"t":"a","k":"Color Hair Only"},
+      {"t":"s","k":"Teen Color Beard Only","l":"Color Beard Only"},
+      {"t":"a","k":"Color Hair and Beard"}
+    ],
+    kids: [
+      {"t":"s","k":"Kids Boyz Kut"},
+      {"t":"s","k":"Kids Scissors Kut"},
+      {"t":"a","k":"Designs","plus":true}
+    ]
+  }
+};
+
+  const KZ_GROUPS = {
+    adult: { label: 'Adult', card: 'ADULT', list: 'ADULTS', icon: '👨' },
+    teen:  { label: 'Teen',  card: 'TEEN',  list: 'TEENS',  icon: '🧑' },
+    kids:  { label: 'Kids',  card: 'KIDS',  list: 'KIDS',   icon: '🧒' }
   };
+  const KZ_PKG_THEMES = {
+    'Platinum Package': { border:'#d4a24c', shadow:0.15, mb:16, g1:'#4a4a4a', g2:'#1a1a1a', title:'#e5e4e2', price:'#d4a24c', label:'#d4a24c' },
+    'Gold Package':     { border:'#d4a24c', shadow:0.12, mb:16, g1:'#d4a24c', g2:'#8a6d2b', title:'#1a1a1a', price:'#1a1a1a', label:'#8a6d2b' },
+    'Silver Package':   { border:'#c0c0c0', shadow:0.10, mb:20, g1:'#c0c0c0', g2:'#7a7a7a', title:'#1a1a1a', price:'#1a1a1a', label:'#555' },
+    _default:           { border:'#c0c0c0', shadow:0.10, mb:16, g1:'#c0c0c0', g2:'#7a7a7a', title:'#1a1a1a', price:'#1a1a1a', label:'#555' }
+  };
+
+  let pricing = DEFAULT_PRICING;
+  let addonPrices = {};
+  let pricingCardDefs = {};
+
+  const kzMoney = n => '$' + Number(n).toLocaleString('en-US');
+  const kzEsc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const kzPrice = s => kzMoney(s.price) + (s.plus ? '+' : '');
+
+  function makeServiceDef(s) {
+    const g = KZ_GROUPS[s.group];
+    const priceStr = kzPrice(s);
+    const dur = s.duration || 30;
+    const label = s.group === 'package'
+      ? `${s.icon} ${s.name} Package (${priceStr})`
+      : `${g.label} — ${s.name} (${priceStr})`;
+    const title = s.group === 'package'
+      ? `${s.icon} ${s.name.toUpperCase()} PACKAGE`
+      : `${g.icon} ${g.card} — ${s.name.toUpperCase()}`;
+    const included = s.included || [];
+    const addons = s.addons || [];
+    return {
+      label, basePrice: s.price, duration: dur, included,
+      html: () => {
+        const sections = [];
+        if (included.length) sections.push({ title: 'Included — No Extra Cost:', items: included.map(n => ({ name:n, price:'INCLUDED', isAddon:true })) });
+        if (addons.length) sections.push({
+          title: included.length ? 'Optional Extras:' : 'Optional Add-Ons (tick what you want):',
+          items: addons.map(n => ({ name:n, price: addonPrices[n] !== undefined ? kzMoney(addonPrices[n]) : '', isAddon:true }))
+        });
+        return buildPricingCard(`${kzEsc(title)} &nbsp;|&nbsp; ${priceStr} &nbsp;|&nbsp; ${dur} mins`, sections);
+      }
+    };
+  }
+
+  function renderServiceSelects() {
+    const ids = { package:'packageService', adult:'adultService', teen:'teenService', kids:'kidsService' };
+    Object.keys(ids).forEach(g => {
+      const sel = document.getElementById(ids[g]);
+      if (!sel) return;
+      const prev = sel.value;
+      let html = `<option value="NONE">${g === 'package' ? '— Select a package —' : '— Select a service —'}</option>`;
+      pricing.services.filter(s => s.group === g && s.active !== false).forEach(s => {
+        const text = g === 'package' ? `${s.icon} ${s.name} — ${kzPrice(s)}` : `${s.name} — ${kzPrice(s)}`;
+        html += `<option value="${kzEsc(s.id)}">${kzEsc(text)}</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'NONE';
+    });
+  }
+
+  function renderPriceList() {
+    const c = document.getElementById('priceListContainer');
+    if (!c) return;
+    const row = (name, right, color, last) =>
+      `<div style="display:flex; justify-content:space-between; padding:8px 0;${last ? '' : ' border-bottom:1px solid rgba(0,0,0,0.07);'}"><span style="font-size:14px; color:#1a1a1a;">${kzEsc(name)}</span><span style="font-size:14px; color:${color}; font-weight:700; white-space:nowrap; margin-left:12px;">${right}</span></div>`;
+    const svcById = {};
+    pricing.services.forEach(s => { svcById[s.id] = s; });
+    let html = '';
+
+    pricing.services.filter(s => s.group === 'package' && s.active !== false).forEach(s => {
+      const t = KZ_PKG_THEMES[s.id] || KZ_PKG_THEMES._default;
+      const inc = s.included || [];
+      const ext = (s.addons || []).filter(n => addonPrices[n] !== undefined);
+      let body = `<div style="margin-bottom:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:${t.label};">Package Includes</div>`;
+      inc.forEach((n, i) => { body += row(n, '✓ INCLUDED', '#4caf50', i === inc.length - 1 && !ext.length); });
+      if (ext.length) {
+        body += `<div style="margin-top:10px; margin-bottom:4px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent);">Optional Extras</div>`;
+        ext.forEach((n, i) => { body += row(n, kzMoney(addonPrices[n]), 'var(--accent)', i === ext.length - 1); });
+      }
+      html += `<div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:${t.mb}px; border:2px solid ${t.border}; box-shadow:0 4px 12px rgba(0,0,0,${t.shadow});">
+        <div style="background:linear-gradient(135deg, ${t.g1} 0%, ${t.g2} 100%); padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:18px; color:${t.title};">${kzEsc(s.icon + ' ' + s.name.toUpperCase())}</span>
+          <span style="font-family:'Bebas Neue',cursive; letter-spacing:1px; font-size:18px; color:${t.price};">${kzPrice(s)}</span>
+        </div>
+        <div style="padding:12px 16px;">${body}</div>
+      </div>`;
+    });
+
+    let groupsHtml = '';
+    ['adult', 'teen', 'kids'].forEach(g => {
+      const rows = ((pricing.priceList && pricing.priceList[g]) || []).map(r => {
+        if (r.t === 's') {
+          const s = svcById[r.k];
+          return (!s || s.active === false) ? null : { n: r.l || s.name, p: kzPrice(s) };
+        }
+        const p = addonPrices[r.k];
+        return p === undefined ? null : { n: r.l || r.k, p: kzMoney(p) + (r.plus ? '+' : '') };
+      }).filter(Boolean);
+      if (!rows.length) return;
+      groupsHtml += `<div style="background:#fafafa; border-radius:10px; overflow:hidden; margin-bottom:16px; border:1px solid rgba(193,39,45,0.35); box-shadow:0 2px 6px rgba(0,0,0,0.06);">
+        <div style="background:var(--accent); padding:10px 16px;">
+          <span style="font-family:'Bebas Neue',cursive; letter-spacing:2px; font-size:15px; color:#f5ead3;">${KZ_GROUPS[g].icon} ${KZ_GROUPS[g].list}</span>
+        </div>
+        <div style="padding:12px 16px;">${rows.map((r, i) => row(r.n, r.p, 'var(--accent)', i === rows.length - 1)).join('')}</div>
+      </div>`;
+    });
+    if (groupsHtml) {
+      html += `<div style="text-align:center; margin:24px 0 16px; color:#fff; font-family:'Bebas Neue',cursive; letter-spacing:3px; font-size:18px; text-shadow:0 2px 6px rgba(0,0,0,0.8);">— INDIVIDUAL SERVICES —</div>` + groupsHtml;
+    }
+    c.innerHTML = html;
+  }
+
+  // If the service the customer has open was hidden/removed by the admin, reset it; otherwise redraw its card with new prices.
+  function refreshOpenCard() {
+    const hidden = document.getElementById('haircutType');
+    if (!hidden) return;
+    const id = hidden.value;
+    if (!id || id === 'NONE') return;
+    const card = document.getElementById('serviceIncludesCard');
+    const def = pricingCardDefs[id];
+    if (!def) {
+      hidden.value = 'NONE';
+      clearSelections();
+      card.style.display = 'none';
+      card.innerHTML = '';
+      loadAvailableSlots();
+      return;
+    }
+    card.innerHTML = def.html();
+    card.querySelectorAll('.addon-item, .cut-item').forEach(el => {
+      const on = el.classList.contains('addon-item') ? selectedAddons.has(el.dataset.name) : selectedCutItem === el.dataset.name;
+      if (on) { el.classList.add('selected'); const ic = el.querySelector('.item-check'); if (ic) ic.textContent = '✔'; }
+    });
+    updateSelectionSummary();
+  }
+
+  function applyPricing(data) {
+    pricing = data;
+    if (!pricing.priceList) pricing.priceList = DEFAULT_PRICING.priceList;
+    addonPrices = {};
+    (data.addons || []).forEach(a => { if (!a.sameAs) addonPrices[a.name] = Number(a.price); });
+    (data.addons || []).forEach(a => { if (a.sameAs && addonPrices[a.sameAs] !== undefined) addonPrices[a.name] = addonPrices[a.sameAs]; });
+    pricingCardDefs = {};
+    (data.services || []).forEach(s => { if (s.active !== false) pricingCardDefs[s.id] = makeServiceDef(s); });
+    renderServiceSelects();
+    renderPriceList();
+    refreshOpenCard();
+  }
+
+  function initPricing() {
+    applyPricing(DEFAULT_PRICING);
+    try {
+      db.collection('settings').doc('pricing').onSnapshot(snap => {
+        if (!snap.exists) return;
+        const d = snap.data();
+        if (d && Array.isArray(d.services) && d.services.length && Array.isArray(d.addons)) applyPricing(d);
+      }, err => console.warn('Could not load live prices, using defaults.', err));
+    } catch (e) { console.warn(e); }
+  }
 
   function getSelectedServices() {
     const haircut = document.getElementById('haircutType')?.value || "NONE";
@@ -1272,35 +1363,10 @@ const firebaseConfig = {
 
   function getSelectedServiceDuration() {
     const haircut = document.getElementById('haircutType').value;
-    return (haircut && haircut !== 'NONE' ? serviceDurations[haircut] : 0) || 30;
+    return (haircut && haircut !== 'NONE' ? (pricingCardDefs[haircut]?.duration || 30) : 0) || 30;
   }
 
   function showEstimateTime() { /* duration display removed */ }
-
-  // ========== ADDON PRICES ==========
-  const addonPrices = {
-    'Eyebrow': 500,
-    'Eyebrow Tinting': 1200,
-    'Hot Towel': 500,
-    'Beard Oil': 500,
-    'Spray Tint Hair Line': 500,
-    'Designs': 800,
-    'Color Hair Only': 800,
-    'Color Beard Only': 800,
-    'Color Hair and Beard': 1500,
-    'Colour Beard Only': 800,
-    'Colour Hair Only': 800,
-    'Custom Design': 200,
-    'Line Up': 500,
-  };
-
-  // Package add-ons that are INCLUDED at no extra cost.
-  // When any of these packages is selected, these items don't add to the total.
-  const premiumFreeAddons = {
-    'Platinum Package': ['Trim n Shave', 'Hot Towel', 'Beard Oil', 'Eyebrow', 'Hair Products'],
-    'Gold Package': ['Trim n Shave', 'Beard Oil', 'Hair Products'],
-    'Silver Package': ['Trim n Shave', 'Beard Oil'],
-  };
 
   // Per-cut price overrides (not used for packages — removed old adult regular override)
   const cutPriceOverrides = {};
@@ -1312,7 +1378,7 @@ const firebaseConfig = {
     if (!haircut || haircut === 'NONE') return 0;
     const def = pricingCardDefs[haircut];
     let total = selectedCutPrice !== null ? selectedCutPrice : (def?.basePrice || 0);
-    const freeList = premiumFreeAddons[haircut] || [];
+    const freeList = def?.included || [];
     selectedAddons.forEach(a => {
       if (freeList.includes(a)) return; // included with premium — no extra charge
       if (addonPrices[a]) total += addonPrices[a];
@@ -1433,7 +1499,7 @@ const firebaseConfig = {
     const dotColor = isAddon ? '#e0c060' : 'var(--accent)';
     const fn = isAddon ? `toggleAddon(this,'${name.replace(/'/g,"\\'")}')` : `toggleCut(this,'${name.replace(/'/g,"\\'")}')`;
     const priceStr = price && price !== '$' ? `<span class="item-price">${price}</span>` : '';
-    return `<div class="${cls}" onclick="${fn}">
+    return `<div class="${cls}" data-name="${String(name).replace(/"/g,'&quot;')}" onclick="${fn}">
       <span class="item-label"><span class="item-dot" style="background:${dotColor};"></span>${name}${priceStr}</span>
       <span class="item-check">☐</span>
     </div>`;
@@ -1464,365 +1530,8 @@ const firebaseConfig = {
     return html;
   }
 
-  const pricingCardDefs = {
-
-    // ========== PACKAGES ==========
-    "Platinum Package": {
-      label: "💎 Platinum Package ($2,000)",
-      basePrice: 2000,
-      html: () => buildPricingCard('💎 PLATINUM PACKAGE &nbsp;|&nbsp; $2,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Included — No Extra Cost:', items: [
-          {name:'Trim n Shave',price:'INCLUDED',isAddon:true},
-          {name:'Hot Towel',price:'INCLUDED',isAddon:true},
-          {name:'Beard Oil',price:'INCLUDED',isAddon:true},
-          {name:'Eyebrow',price:'INCLUDED',isAddon:true},
-          {name:'Hair Products',price:'INCLUDED',isAddon:true},
-        ]},
-        { title: 'Optional Extras:', items: [
-          {name:'Colour Beard Only',price:'$800',isAddon:true},
-          {name:'Colour Hair Only',price:'$800',isAddon:true},
-        ]}
-      ])
-    },
-
-    "Gold Package": {
-      label: "🥇 Gold Package ($1,700)",
-      basePrice: 1700,
-      html: () => buildPricingCard('🥇 GOLD PACKAGE &nbsp;|&nbsp; $1,700 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Included — No Extra Cost:', items: [
-          {name:'Trim n Shave',price:'INCLUDED',isAddon:true},
-          {name:'Beard Oil',price:'INCLUDED',isAddon:true},
-          {name:'Hair Products',price:'INCLUDED',isAddon:true},
-        ]}
-      ])
-    },
-
-    "Silver Package": {
-      label: "🥈 Silver Package ($1,500)",
-      basePrice: 1500,
-      html: () => buildPricingCard('🥈 SILVER PACKAGE &nbsp;|&nbsp; $1,500 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Included — No Extra Cost:', items: [
-          {name:'Trim n Shave',price:'INCLUDED',isAddon:true},
-          {name:'Beard Oil',price:'INCLUDED',isAddon:true},
-        ]}
-      ])
-    },
-
-    // ========== ADULTS ==========
-    "Adult Trim n Shave": {
-      label: "Adult — Trim n Shave ($1,500)",
-      basePrice: 1500,
-      html: () => buildPricingCard('👨 ADULT — TRIM N SHAVE &nbsp;|&nbsp; $1,500 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Trim": {
-      label: "Adult — Trim ($1,200)",
-      basePrice: 1200,
-      html: () => buildPricingCard('👨 ADULT — TRIM &nbsp;|&nbsp; $1,200 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Shave Only": {
-      label: "Adult — Shave Only ($800)",
-      basePrice: 800,
-      html: () => buildPricingCard('👨 ADULT — SHAVE ONLY &nbsp;|&nbsp; $800 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Line Up Only": {
-      label: "Adult — Line Up Only ($800)",
-      basePrice: 800,
-      html: () => buildPricingCard('👨 ADULT — LINE UP ONLY &nbsp;|&nbsp; $800 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Line Up and Shave": {
-      label: "Adult — Line Up and Shave ($1,000)",
-      basePrice: 1000,
-      html: () => buildPricingCard('👨 ADULT — LINE UP AND SHAVE &nbsp;|&nbsp; $1,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Trim Shave Hot Towel Beard Oil": {
-      label: "Adult — Trim &amp; Shave + Hot Towel &amp; Beard Oil ($2,000)",
-      basePrice: 2000,
-      html: () => buildPricingCard('👨 ADULT — TRIM &amp; SHAVE + HOT TOWEL &amp; BEARD OIL &nbsp;|&nbsp; $2,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Trim Shave Spray Tint Hot Towel": {
-      label: "Adult — Trim &amp; Shave + Spray Tint Hair Line &amp; Hot Towel ($2,500)",
-      basePrice: 2500,
-      html: () => buildPricingCard('👨 ADULT — TRIM &amp; SHAVE + SPRAY TINT HAIR LINE &amp; HOT TOWEL &nbsp;|&nbsp; $2,500 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Ladies Kut": {
-      label: "Adult — Ladies Kut ($1,200+)",
-      basePrice: 1200,
-      html: () => buildPricingCard('👨 ADULT — LADIES KUT &nbsp;|&nbsp; $1,200+ &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Ladies Scissors Kut": {
-      label: "Adult — Ladies Scissors Kut ($2,000+)",
-      basePrice: 2000,
-      html: () => buildPricingCard('👨 ADULT — LADIES SCISSORS KUT &nbsp;|&nbsp; $2,000+ &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Beard Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Adult Color Beard Only": {
-      label: "Adult — Color Beard Only ($800)",
-      basePrice: 800,
-      html: () => buildPricingCard('👨 ADULT — COLOR BEARD ONLY &nbsp;|&nbsp; $800 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-
-    // ========== TEENS ==========
-    "Teen Trim n Shave": {
-      label: "Teen — Trim n Shave ($1,200)",
-      basePrice: 1200,
-      html: () => buildPricingCard('🧑 TEEN — TRIM N SHAVE &nbsp;|&nbsp; $1,200 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Trim": {
-      label: "Teen — Trim ($1,000)",
-      basePrice: 1000,
-      html: () => buildPricingCard('🧑 TEEN — TRIM &nbsp;|&nbsp; $1,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Shave Only": {
-      label: "Teen — Shave Only ($700)",
-      basePrice: 700,
-      html: () => buildPricingCard('🧑 TEEN — SHAVE ONLY &nbsp;|&nbsp; $700 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Line Up Only": {
-      label: "Teen — Line Up Only ($700)",
-      basePrice: 700,
-      html: () => buildPricingCard('🧑 TEEN — LINE UP ONLY &nbsp;|&nbsp; $700 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Line Up and Shave": {
-      label: "Teen — Line Up and Shave ($1,000)",
-      basePrice: 1000,
-      html: () => buildPricingCard('🧑 TEEN — LINE UP AND SHAVE &nbsp;|&nbsp; $1,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Ladies Kut": {
-      label: "Teen — Ladies Kut ($1,200+)",
-      basePrice: 1200,
-      html: () => buildPricingCard('🧑 TEEN — LADIES KUT &nbsp;|&nbsp; $1,200+ &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Ladies Scissors Kut": {
-      label: "Teen — Ladies Scissors Kut ($2,000+)",
-      basePrice: 2000,
-      html: () => buildPricingCard('🧑 TEEN — LADIES SCISSORS KUT &nbsp;|&nbsp; $2,000+ &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-    "Teen Color Beard Only": {
-      label: "Teen — Color Beard Only ($800)",
-      basePrice: 800,
-      html: () => buildPricingCard('🧑 TEEN — COLOR BEARD ONLY &nbsp;|&nbsp; $800 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Hot Towel',price:'$500',isAddon:true},
-          {name:'Beard Oil',price:'$500',isAddon:true},
-          {name:'Eyebrow',price:'$500',isAddon:true},
-          {name:'Eyebrow Tinting',price:'$1,200',isAddon:true},
-          {name:'Spray Tint Hair Line',price:'$500',isAddon:true},
-          {name:'Designs',price:'$800',isAddon:true},
-          {name:'Color Hair Only',price:'$800',isAddon:true},
-          {name:'Color Hair and Beard',price:'$1,500',isAddon:true},
-        ]}
-      ])
-    },
-
-    // ========== KIDS ==========
-    "Kids Boyz Kut": {
-      label: "Kids — Boyz Kut ($1,000)",
-      basePrice: 1000,
-      html: () => buildPricingCard('🧒 KIDS — BOYZ KUT &nbsp;|&nbsp; $1,000 &nbsp;|&nbsp; 30 mins', [
-        { title: 'Optional Add-Ons (tick what you want):', items: [
-          {name:'Designs',price:'$800',isAddon:true},
-        ]}
-      ])
-    }
-  };
-
-  // Compatibility shim — old code referenced pricingCards
   const pricingCards = {};
+  initPricing();
 
   function onAgeGroupChange() {
     const group = document.getElementById('ageGroup').value;
