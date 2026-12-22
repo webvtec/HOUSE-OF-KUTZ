@@ -462,6 +462,7 @@
     .pf input[type=number]{width:84px;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Barlow',sans-serif;box-sizing:border-box}
     .pf input[type=number]:focus{outline:none;border-color:var(--accent)}
     .pf input[type=checkbox]{width:20px;height:20px;margin:6px 0 0}
+    .reservation-card{content-visibility:auto;contain-intrinsic-size:auto 260px}
     .price-acc{margin:10px 0}
     .price-acc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;user-select:none}
     .price-acc>summary::-webkit-details-marker{display:none}
@@ -489,7 +490,7 @@
 
     <!-- Device Upload Area -->
     <div class="upload-area" id="uploadArea">
-      <input type="file" id="photoFileInput" accept="image/*" multiple onchange="previewImages(event)"/>
+      <input name="photoFileInput" aria-label="Choose photos to upload" type="file" id="photoFileInput" accept="image/*" multiple onchange="previewImages(event)"/>
       <div class="upload-icon">📷</div>
       <p><strong>Tap to choose photos</strong><br>or drag and drop here — select as many as you want</p>
     </div>
@@ -522,12 +523,12 @@
   <div class="admin-container content-section" id="reservationsPage">
     <h2>RESERVATIONS</h2>
     <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
-      <input id="reservationSearch" placeholder="SEARCH RESERVATIONS..." type="text" style="flex:1; min-width:180px;"/>
+      <input name="reservationSearch" aria-label="Search reservations" id="reservationSearch" placeholder="SEARCH RESERVATIONS..." type="text" style="flex:1; min-width:180px;"/>
       <button onclick="searchReservations()" style="margin-bottom:0;">Search</button>
     </div>
     <div id="reservationsList"></div>
     <div class="clear-container">
-      <input id="clearInput" placeholder='Type "CONFIRM" to clear past reservations' type="text"/>
+      <input name="clearInput" aria-label="Type CONFIRM to clear past reservations" id="clearInput" placeholder='Type "CONFIRM" to clear past reservations' type="text"/>
       <button onclick="clearReservations()">Clear Past Reservations</button>
     </div>
   </div>
@@ -547,13 +548,13 @@
   <div class="admin-container content-section" id="unavailableDaysSection">
     <h2>SET UNAVAILABLE DAYS</h2>
     <label>Date:</label>
-    <input id="unavailableDateInput" type="date"/>
+    <input name="unavailableDateInput" aria-label="Unavailable date" id="unavailableDateInput" type="date"/>
     <label><input checked id="allDayCheckbox" onchange="toggleTimeInputs()" type="checkbox"/> All Day</label>
     <div id="timeInputs" style="display:none; margin-top:10px;">
       <label>FROM:</label>
-      <input id="startTimeInput" type="time"/>
+      <input name="startTimeInput" aria-label="Unavailable from time" id="startTimeInput" type="time"/>
       <label>UNTIL:</label>
-      <input id="endTimeInput" type="time"/>
+      <input name="endTimeInput" aria-label="Unavailable until time" id="endTimeInput" type="time"/>
     </div>
     <button onclick="addUnavailableDate()">Add Unavailable Date</button>
     <h3 style="font-family:'Bebas Neue',cursive; letter-spacing:1px; color:var(--primary);">Unavailable Dates</h3>
@@ -823,7 +824,7 @@
           cell.style.cursor = 'grab';
           cell.style.userSelect = 'none';
             cell.innerHTML = `
-              <img src="${item.imageUrl}" alt="Cut" style="width:100%;height:250px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12); pointer-events:none;">
+              <img src="${item.imageUrl}" alt="Cut" loading="lazy" decoding="async" style="width:100%;height:250px;object-fit:cover;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12); pointer-events:none;">
               <button class="remove-btn" onclick="removePhoto('${item.docId}')">✕ Remove</button>
               <div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.5);color:var(--accent);border-radius:4px;padding:3px 6px;font-size:11px;pointer-events:none;">⠿ DRAG</div>
             `;
@@ -986,24 +987,25 @@
         todayList.sort(sortByTime); tomorrowList.sort(sortByTime);
         upcomingList.sort(sortByTime); pastList.sort(sortByTime);
 
+        let reservationsHtml = '';
         function renderGroup(title, list, badgeClass) {
           if (!list.length) return;
-          reservationsContainer.innerHTML += `<div class="reservation-group">${title}</div>`;
+          reservationsHtml += `<div class="reservation-group">${title}</div>`;
           list.forEach(booking => {
             const isCancelled = booking.status === 'Cancelled';
-            reservationsContainer.innerHTML += `
+            reservationsHtml += `
               <div class="reservation-card" data-id="${booking.id}" style="${isCancelled ? 'opacity:0.7; border-left:4px solid #e53935;' : ''}">
                 <div class="reservation-header">
-                  <h3>${booking.name}</h3>
+                  <h3>${kzEsc(booking.name ?? "")}</h3>
                   <div style="display:flex; gap:6px; align-items:center;">
                     ${isCancelled ? `<span class="badge" style="background:#e53935;">CANCELLED BY ${(booking.cancelledBy === 'client' ? 'CLIENT' : 'ADMIN')}</span>` : `<span class="badge ${badgeClass}">${title}</span>`}
                   </div>
                 </div>
-                <p style="font-size:14px; margin:4px 0;"><strong>Booking #:</strong> ${booking.bookingNumber || "N/A"}</p>
-                <p style="font-size:14px; margin:4px 0;"><strong>Phone:</strong> ${booking.phone}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Booking #:</strong> ${kzEsc(booking.bookingNumber || "N/A")}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Phone:</strong> ${kzEsc(booking.phone ?? "")}</p>
                 <p style="font-size:14px; margin:4px 0;"><strong>Date:</strong> ${booking.date}</p>
-                <p style="font-size:14px; margin:4px 0;"><strong>Time:</strong> ${booking.time}</p>
-                <p style="font-size:14px; margin:4px 0;"><strong>Service:</strong> ${booking.service}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Time:</strong> ${kzEsc(booking.time ?? "")}</p>
+                <p style="font-size:14px; margin:4px 0;"><strong>Service:</strong> ${kzEsc(booking.service ?? "")}</p>
                 ${booking.total ? `<p style="font-size:14px; margin:4px 0;"><strong>💰 Total Cost:</strong> <span style="color:#1a7a1a; font-weight:700; font-size:15px;">$${Number(booking.total).toLocaleString()}</span></p>` : ''}
                 <p style="font-size:14px; margin:4px 0;"><strong>💵 Payment:</strong> ${booking.deposit || "No"}</p>
                 <p style="font-size:14px; margin:4px 0;"><strong>Status:</strong>
@@ -1028,6 +1030,7 @@
         renderGroup("Tomorrow", tomorrowList, "tomorrow");
         renderGroup("Upcoming", upcomingList, "upcoming");
         renderGroup("Past", pastList, "past");
+        reservationsContainer.innerHTML = reservationsHtml; // one DOM write instead of one per booking
       });
     }
 
@@ -1415,10 +1418,10 @@
         const rowsHtml = rows.map(({ s, i }) => `<div class="price-row${s.active === false ? ' price-off' : ''}">
             <div class="pname">${kzEsc((s.icon ? s.icon + ' ' : '') + s.name)}</div>
             <div class="pfields">
-              <label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" value="${s.price}" oninput="editSvc(${i},'price',this.value)"></label>
-              <label class="pf">Mins<input type="number" inputmode="numeric" min="5" step="5" value="${s.duration || 30}" oninput="editSvc(${i},'duration',this.value)"></label>
-              <label class="pf">"+" (from)<input type="checkbox" ${s.plus ? 'checked' : ''} onchange="editSvc(${i},'plus',this.checked)"></label>
-              <label class="pf">Show<input type="checkbox" ${s.active !== false ? 'checked' : ''} onchange="editSvc(${i},'active',this.checked); this.closest('.price-row').classList.toggle('price-off', !this.checked)"></label>
+              <label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" id="svc${i}_price" name="svc${i}_price" value="${s.price}" oninput="editSvc(${i},'price',this.value)"></label>
+              <label class="pf">Mins<input type="number" inputmode="numeric" min="5" step="5" id="svc${i}_mins" name="svc${i}_mins" value="${s.duration || 30}" oninput="editSvc(${i},'duration',this.value)"></label>
+              <label class="pf">"+" (from)<input type="checkbox" id="svc${i}_plus" name="svc${i}_plus" ${s.plus ? 'checked' : ''} onchange="editSvc(${i},'plus',this.checked)"></label>
+              <label class="pf">Show<input type="checkbox" id="svc${i}_show" name="svc${i}_show" ${s.active !== false ? 'checked' : ''} onchange="editSvc(${i},'active',this.checked); this.closest('.price-row').classList.toggle('price-off', !this.checked)"></label>
             </div>
           </div>`).join('');
         html += section(g, KZ_GROUP_TITLES[g], rows.length, rowsHtml);
@@ -1427,7 +1430,7 @@
           <div class="pname">${kzEsc(a.name)}</div>
           <div class="pfields">${a.sameAs
             ? `<span style="font-size:12px;color:#888;">same price as “${kzEsc(a.sameAs)}”</span>`
-            : `<label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" value="${a.price}" oninput="editAddon(${i},this.value)"></label>`}</div>
+            : `<label class="pf">Price ($)<input type="number" inputmode="numeric" min="0" step="50" id="addon${i}_price" name="addon${i}_price" value="${a.price}" oninput="editAddon(${i},this.value)"></label>`}</div>
         </div>`).join('');
       html += section('addons', '➕ ADD-ONS', d.addons.length, addonRows);
       document.getElementById('pricesEditor').innerHTML = html;
